@@ -250,6 +250,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 .vids .tuto{max-width:none}
 .vids figcaption{font-size:14px;color:var(--mut2);margin-top:10px;line-height:1.4}
 .vids figcaption b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cs{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;background:var(--g);color:var(--w);border-radius:20px;padding:16px;text-decoration:none}
+.cs img{width:120px;height:150px;object-fit:cover;border-radius:12px}
+.cs b{display:block;font:700 20px/1.15 "League Spartan",Inter,sans-serif;margin-bottom:6px}
+.cs span{color:var(--mut);font-size:14.5px;display:block}
+.cs em{font-style:normal;color:var(--y);font-weight:600;font-size:14.5px;display:inline-block;margin-top:10px}
+.cs:hover em{text-decoration:underline}
+@media(max-width:760px){.cases{grid-template-columns:minmax(0,1fr)}}
 .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px}
 .docs figure{margin:0}
 .docs figcaption{font-size:14px;color:var(--mut2);margin-top:8px}
@@ -371,6 +379,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
       <figure><video class="tuto" controls playsinline preload="none" poster="real/tuto-cabinet.jpg" aria-label="Tuto « Claude au secrétariat du cabinet »"><source src="real/tuto-cabinet.mp4" type="video/mp4"></video><figcaption><b>Tuto « Claude au secrétariat du cabinet »</b>1 min 15 · tri et réponses aux mails</figcaption></figure>
       <figure><video class="tuto" controls playsinline preload="none" poster="real/tuto-courrier.jpg" aria-label="Tuto « Rédiger un courrier officiel avec l'IA »"><source src="real/tuto-courrier.mp4" type="video/mp4"></video><figcaption><b>Tuto « Rédiger un courrier officiel avec l'IA »</b>54 s · voix off</figcaption></figure>
       <figure><video class="tuto" controls playsinline preload="none" poster="real/motion-algorithmes.jpg" aria-label="Motion design « Les likes ne disent pas tout »"><source src="real/motion-algorithmes.mp4" type="video/mp4"></video><figcaption><b>Motion design « Les likes ne disent pas tout »</b>1 min 12 · pour mon propre compte</figcaption></figure>
+  </div>
+
+  <h3 class="sub" style="margin-top:56px">Deux projets racontés en détail</h3>
+  <div class="cases">
+    <a class="cs" href="realisations/tuto-courrier-officiel.html"><img src="real/tuto-courrier.jpg" alt="" loading="lazy"><div><b>Tuto « Rédiger un courrier officiel avec l'IA »</b><span>L'objectif, l'idée, le déroulé de la vidéo et mon travail.</span><em>Voir le projet →</em></div></a>
+    <a class="cs" href="realisations/mercredi-news-cout-ia.html"><img src="real/news-cout-1.jpg" alt="" loading="lazy"><div><b>Carrousel Mercredi News « Le coût de l'IA »</b><span>De la veille de la semaine aux 5 pages publiées.</span><em>Voir le projet →</em></div></a>
   </div>
 
   <h3 class="sub" style="margin-top:56px">Documents de travail</h3>
