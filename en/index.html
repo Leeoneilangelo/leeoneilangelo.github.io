@@ -252,6 +252,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 .vids figcaption b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
 .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px}
 .docs figure{margin:0}
+.doclink{color:inherit;text-decoration:none;display:block}
+.doclink img{transition:transform .2s}
+.doclink:hover img{transform:translateY(-3px)}
+.docs .open{display:block;margin-top:6px;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:3px}
 .docs figcaption{font-size:14px;color:var(--mut2);margin-top:8px}
 .docs figcaption b{display:block;color:var(--ink);font-size:15px}
 @media(max-width:700px){.docs-row{grid-template-columns:minmax(0,1fr)}.docs{grid-template-columns:minmax(0,1fr)}}
@@ -411,7 +415,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
   <div class="docs">
         <figure><img src="../real/doc-diagnostic.jpg" alt="Cover: communication assessment" loading="lazy"><figcaption><b>Communication assessment</b>Audit, market, competitors and SWOT</figcaption></figure>
         <figure><img src="../real/doc-calendrier.jpg" alt="Cover: editorial calendar" loading="lazy"><figcaption><b>Editorial calendar</b>3 weeks, 9 posts</figcaption></figure>
-        <figure><img src="../real/doc-revision.jpg" alt="Cover: editorial calendar revision" loading="lazy"><figcaption><b>Calendar revision</b>After management feedback</figcaption></figure>
+        <a class="doclink" href="../real/doc-revision.pdf" target="_blank" rel="noopener"><figure><img src="../real/doc-revision.jpg" alt="Cover: editorial calendar revision" loading="lazy"><figcaption><b>Calendar revision</b>After management feedback<span class="open">Open the PDF (in French) →</span></figcaption></figure></a>
         <figure><img src="../real/doc-avocats.jpg" alt="Cover: post copy options" loading="lazy"><figcaption><b>Post options</b>LinkedIn and Facebook copy, ready to paste</figcaption></figure>
         <figure><img src="../real/doc-bilan-mois.jpg" alt="Cover: one month of communication, November report" loading="lazy"><figcaption><b>Monthly report</b>21 pages: LinkedIn, Facebook and website</figcaption></figure>
       </div>
