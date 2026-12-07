@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="nojs" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -290,6 +290,44 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
  .links{display:none}
 }
 @media(max-width:520px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat b{font-size:26px}.avail{bottom:4%;left:0}.steps{grid-template-columns:minmax(0,1fr)}.bubble{display:none}nav .btn{display:none}}
+
+/* --- refonte décembre --- */
+.menu-btn{display:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #666;background:transparent;color:var(--w);font:600 15px Inter,sans-serif;cursor:pointer}
+.menu-btn:hover{border-color:var(--y);color:var(--y)}
+.mnav{display:none}
+.mnav.open{display:grid;gap:4px;padding:8px max(5vw,18px) 18px;border-top:1px solid #444}
+.mnav a{color:var(--w);text-decoration:none;font-size:18px;padding:12px 0;border-bottom:1px solid #3d3d3d}
+.mnav a.btn{margin-top:12px;border:0;justify-content:center}
+.mcta{display:none}
+@media(max-width:900px){.menu-btn{display:inline-flex;align-items:center}
+.mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s,opacity .25s}
+.mcta.hide{transform:translateY(140%);opacity:0;pointer-events:none}
+body{padding-bottom:84px}}
+.soft{background:#f2f2f2;color:var(--ink)}
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-20px 0 40px}
+.jump span{font-size:14px;color:var(--mut2);margin-right:4px}
+.jump a{font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;border:1.5px solid #d6d6d6;border-radius:999px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center}
+.jump a:hover{border-color:var(--g);background:var(--g);color:var(--w)}
+.sub{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:8px 0 22px}
+.gal-wrap{position:relative}
+.gal-nav{position:absolute;inset:0;pointer-events:none;margin:0;display:block}
+.gal-nav button{position:absolute;top:calc(50% - 44px);pointer-events:auto;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.gal-nav #prev{left:-14px}.gal-nav #next{right:-14px}
+.gal-count{font-size:14px;color:var(--mut2);margin-top:6px;font-variant-numeric:tabular-nums}
+.docs{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))!important;gap:24px!important}
+.docs figcaption b{font-size:18px}
+footer .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;padding:44px max(5vw,18px) 24px;max-width:1240px;margin:0 auto}
+footer .fgrid h4{color:var(--w);font:700 16px "League Spartan",Inter,sans-serif;margin:0 0 12px}
+footer .fgrid a{display:block;color:var(--mut);text-decoration:none;padding:5px 0}
+footer .fgrid a:hover{color:var(--y)}
+footer .flogo{font:800 22px "League Spartan",sans-serif;color:var(--w);margin:0 0 8px}
+footer .flogo b{color:var(--y)}
+footer .fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid #3d3d3d;padding:18px max(5vw,18px);max-width:1240px;margin:0 auto}
+footer .fbot a{color:var(--y);text-decoration:none;font-weight:600}
+@media(max-width:700px){footer .fgrid{grid-template-columns:minmax(0,1fr)}.gal-nav #prev{left:4px}.gal-nav #next{right:4px}}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.mcta{transition:none}}
 </style>
 </head>
 <body>
@@ -299,7 +337,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
   <div class="links"><a href="#apropos">About</a><a href="#competences">Tools</a><a href="#projets">Work</a><a href="#services">Services</a><a href="#tarifs">Pricing</a><a href="#contact">Contact</a></div>
   <a class="lang" href="../" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
   <a class="btn y" href="#contact">Free audit</a>
-</div></nav>
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
+</div>
+<div class="mnav" id="mnav"><a href="#apropos">About</a><a href="#competences">Tools</a><a href="#projets">Work</a><a href="#services">Services</a><a href="#tarifs">Pricing</a><a href="#contact">Contact</a><a class="btn y" href="#contact">Get my free audit</a></div></nav>
 
 <header class="band hero" id="accueil"><div class="wrap">
   <div>
@@ -313,6 +353,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
     </div>
     <div class="stats">
       <div class="stat"><b>1 year</b><span>of experience</span></div>
+      <div class="stat"><b>21.4%</b><span>LinkedIn engagement for Norisix</span></div>
+      <div class="stat"><b>1,087</b><span>views on one tutorial video</span></div>
     </div>
   </div>
   <div class="pic">
@@ -338,7 +380,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
     <h2>My everyday tools</h2>
     <p>The tools I use to create, schedule and track your content.</p>
   </div>
-  <div class="skills">
+  <div class="rv skills">
     <div class="sk"><h3>Visual design</h3><div class="chips"><span>Canva</span><span>Photoshop</span></div></div>
     <div class="sk"><h3>Video and voice-over</h3><div class="chips"><span>CapCut</span><span>ElevenLabs</span></div></div>
     <div class="sk"><h3>AI-assisted writing</h3><div class="chips"><span>Claude Pro</span><span>ChatGPT</span></div><p style="color:var(--mut);font-size:14.5px;margin:14px 0 0">Every text is reviewed and rewritten in my own words.</p></div>
@@ -353,7 +395,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
     <h2>My work</h2>
     <p>My ongoing project for Norisix, with real visuals, videos and documents, plus other work for my clients. The content itself is in French.</p>
   </div>
-  <article class="proj">
+  <div class="jump" role="navigation" aria-label="Jump to"><span>Jump to:</span><a href="#resultats">Results</a><a href="#visuels">Visuals</a><a href="#videos">Videos</a><a href="#details">Projects in detail</a><a href="#documents">Documents</a></div>
+  <article class="rv proj">
     <div class="pv"><img src="../real/appel-paris-1.jpg" alt="Norisix visual: assessing the risks of AI models" style="width:min(300px,100%);border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.3)"></div>
     <div class="pb">
       <img src="../real/logo-norisix.png" alt="Norisix" width="186" height="44" style="display:block;height:30px;width:auto;margin-bottom:18px">
@@ -365,16 +408,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
     </div>
   </article>
 
-  <section class="case" aria-labelledby="case-t">
+  <section class="case" id="resultats" aria-labelledby="case-t">
     <h3 class="sub" id="case-t">Results from the first month</h3>
     <p class="lead2">Trial period from November 11 to December 1, 2026. Figures from LinkedIn and Meta analytics, presented in my monthly report. Shared with Norisix's permission.</p>
     <div class="cgrid">
-      <div class="chart">
+      <div class="rv chart">
         <h4>On LinkedIn, reach nearly tripled in three weeks</h4>
         <p class="s">Impressions of the page's posts, per week</p>
         <div class="bars"><div><b>363</b><i style="height:37%"></i><span>Week 1</span></div><div><b>584</b><i style="height:59%"></i><span>Week 2</span></div><div><b>993</b><i style="height:100%"></i><span>Week 3</span></div></div>
       </div>
-      <div class="kpis">
+      <div class="rv kpis">
         <div class="kpi"><b>21.4%</b><p>engagement rate on LinkedIn</p><small>The median for B2B pages is 5.1% (Oktopost)</small></div>
         <div class="kpi"><b>1,087</b><p>views for the "formal letter" tutorial on Facebook</p><small>982 people reached with a single video</small></div>
         <div class="kpi"><b>206</b><p>clicks on the behind-the-scenes post from the AI day at AWS</p><small>The most viewed and most clicked post of the month</small></div>
@@ -392,6 +435,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
     </div>
   </section>
 
+</div></section>
+
+<section class="band soft" id="visuels"><div class="wrap">
   <h3 class="sub">Visuals and carousels</h3>
   <div class="gal-wrap">
     <div class="gal" id="gal" tabindex="0" aria-label="Gallery of visuals">
@@ -412,27 +458,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
       <figure><img src="../real/mercredi-news-cta.jpg" alt="Last page: follow us" loading="lazy" width="540" height="675"><figcaption>"Mercredi News" last page</figcaption></figure>
       <figure><img src="../real/affiche-eglise-shine.jpg" alt="Poster: 7 Alahady ny Fiovana, Shine Church Amboasary Atsimo" loading="lazy" width="540" height="720"><figcaption>Event poster for Shine Church, Amboasary Atsimo (in Malagasy)</figcaption></figure>
     </div>
-    <div class="gal-nav"><button type="button" id="prev" aria-label="Previous visual">←</button><button type="button" id="next" aria-label="Next visual">→</button></div>
+    <p class="gal-count" id="gal-count" aria-live="polite"></p><div class="gal-nav"><button type="button" id="prev" aria-label="Previous visual">←</button><button type="button" id="next" aria-label="Next visual">→</button></div>
   </div>
 
-  <h3 class="sub" style="margin-top:56px">Tutorial videos and motion design</h3>
+  <h3 class="sub" style="margin-top:56px" id="videos">Tutorial videos and motion design</h3>
   <p class="cap2" style="margin:-8px 0 18px">Vertical format for LinkedIn, Facebook and Reels, with voice-over in French.</p>
   <div class="vids" tabindex="0" aria-label="Video gallery">
-      <figure><video class="tuto" controls playsinline preload="none" poster="../real/tuto-rdv.jpg" aria-label="Tutorial: preparing a client meeting"><source src="../real/tuto-rdv.mp4" type="video/mp4"></video><figcaption><b>Tutorial "Preparing a client meeting"</b>43 s · voice-over</figcaption></figure>
-      <figure><video class="tuto" controls playsinline preload="none" poster="../real/tuto-chronologie.jpg" aria-label="Tutorial: building a case timeline with Claude"><source src="../real/tuto-chronologie.mp4" type="video/mp4"></video><figcaption><b>Tutorial "A case timeline with Claude"</b>1 min 23 · for lawyers</figcaption></figure>
-      <figure><video class="tuto" controls playsinline preload="none" poster="../real/tuto-cabinet.jpg" aria-label="Tutorial: Claude as a law firm's assistant"><source src="../real/tuto-cabinet.mp4" type="video/mp4"></video><figcaption><b>Tutorial "Claude at the firm's front desk"</b>1 min 15 · sorting and answering emails</figcaption></figure>
-      <figure><video class="tuto" controls playsinline preload="none" poster="../real/tuto-courrier.jpg" aria-label="Tutorial: writing a formal letter with AI"><source src="../real/tuto-courrier.mp4" type="video/mp4"></video><figcaption><b>Tutorial "Writing a formal letter with AI"</b>54 s · voice-over</figcaption></figure>
-      <figure><video class="tuto" controls playsinline preload="none" poster="../real/motion-algorithmes.jpg" aria-label="Motion design: likes don't tell the whole story"><source src="../real/motion-algorithmes.mp4" type="video/mp4"></video><figcaption><b>Motion design "Likes don't tell the whole story"</b>1 min 12 · for my own account</figcaption></figure>
+      <figure><video class="tuto" controls playsinline preload="none" poster="../real/poster-tuto-rdv-en.jpg" aria-label="Tutorial: preparing a client meeting"><source src="../real/tuto-rdv.mp4" type="video/mp4"></video><figcaption><b>Tutorial "Preparing a client meeting"</b>43 s · voice-over</figcaption></figure>
+      <figure><video class="tuto" controls playsinline preload="none" poster="../real/poster-tuto-chronologie-en.jpg" aria-label="Tutorial: building a case timeline with Claude"><source src="../real/tuto-chronologie.mp4" type="video/mp4"></video><figcaption><b>Tutorial "A case timeline with Claude"</b>1 min 23 · for lawyers</figcaption></figure>
+      <figure><video class="tuto" controls playsinline preload="none" poster="../real/poster-tuto-cabinet-en.jpg" aria-label="Tutorial: Claude as a law firm's assistant"><source src="../real/tuto-cabinet.mp4" type="video/mp4"></video><figcaption><b>Tutorial "Claude at the firm's front desk"</b>1 min 15 · sorting and answering emails</figcaption></figure>
+      <figure><video class="tuto" controls playsinline preload="none" poster="../real/poster-tuto-courrier-en.jpg" aria-label="Tutorial: writing a formal letter with AI"><source src="../real/tuto-courrier.mp4" type="video/mp4"></video><figcaption><b>Tutorial "Writing a formal letter with AI"</b>54 s · voice-over</figcaption></figure>
+      <figure><video class="tuto" controls playsinline preload="none" poster="../real/poster-motion-algorithmes-en.jpg" aria-label="Motion design: likes don't tell the whole story"><source src="../real/motion-algorithmes.mp4" type="video/mp4"></video><figcaption><b>Motion design "Likes don't tell the whole story"</b>1 min 12 · for my own account</figcaption></figure>
   </div>
 
-  <h3 class="sub" style="margin-top:56px">Two projects in detail</h3>
-  <div class="cases">
+</div></section>
+
+<section class="band light" id="details"><div class="wrap">
+  <h3 class="sub">Two projects in detail</h3>
+  <div class="rv cases">
     <a class="cs" href="realisations/tuto-courrier-officiel.html"><img src="../real/tuto-courrier.jpg" alt="" loading="lazy"><div><b>Tutorial "Writing a formal letter with AI"</b><span>The goal, the idea, how the video unfolds and my work.</span><em>See the project →</em></div></a>
     <a class="cs" href="realisations/mercredi-news-cout-ia.html"><img src="../real/news-cout-1.jpg" alt="" loading="lazy"><div><b>News carousel "The cost of AI"</b><span>From the week's news monitoring to the 5 published pages.</span><em>See the project →</em></div></a>
   </div>
 
-  <h3 class="sub" style="margin-top:56px">Working documents</h3>
-  <div class="docs">
+  <h3 class="sub" style="margin-top:56px" id="documents">Working documents</h3>
+  <div class="rv docs">
         <figure><img src="../real/doc-diagnostic.jpg" alt="Cover: communication assessment" loading="lazy"><figcaption><b>Communication assessment</b>Audit, market, competitors and SWOT</figcaption></figure>
         <figure><img src="../real/doc-calendrier.jpg" alt="Cover: editorial calendar" loading="lazy"><figcaption><b>Editorial calendar</b>3 weeks, 9 posts</figcaption></figure>
         <button type="button" class="docbtn" data-set="revision" aria-haspopup="dialog"><figure><img src="../real/doc-revision.jpg" alt="Cover: editorial calendar revision" loading="lazy"><figcaption><b>Calendar revision</b>After management feedback<span class="open">See a preview →</span></figcaption></figure></button>
@@ -446,7 +495,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
     <h2>What I can do for you</h2>
     <p>No time to post, or is your page almost empty? I handle everything, from strategy to published posts, for a monthly fee.</p>
   </div>
-  <div class="grid">
+  <div class="rv grid">
     <article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FFDB00" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="#FFDB00"/></svg></div>
       <h3>LinkedIn strategy</h3><p>Positioning, topics, tone, posting rhythm and a week-by-week editorial calendar.</p></article>
     <article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FFDB00" stroke-width="2" stroke-linecap="round"><path d="M5 4h10l4 4v12H5z"/><path d="M9 11h6M9 15h6"/></svg></div>
@@ -457,7 +506,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
       <h3>Company page and leaders</h3><p>An active company page and leader profiles that build trust, not just a single account.</p></article>
   </div>
   <h3 class="sub" style="margin-top:64px">How we work together</h3>
-  <div class="steps">
+  <div class="rv steps">
     <div class="step"><div class="n">1</div><div class="line"></div><h3>Getting to know you</h3><p>I learn everything about your company or brand. I present the audit of your social media, and we set the goals together.</p><span class="free">Free audit</span></div>
     <div class="step"><div class="n">2</div><div class="line"></div><h3>Strategy and calendar</h3><p>I present the communication plan. You approve it or adjust it with your feedback, then I present the editorial calendar.</p></div>
     <div class="step"><div class="n">3</div><div class="line"></div><h3>A report every evening</h3><p>Every evening, you know what was done that day and what comes next.</p></div>
@@ -466,7 +515,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 
   <h3 class="sub" style="margin-top:72px" id="tarifs">Pricing</h3>
   <p style="color:var(--mut);margin:-6px 0 30px">All-inclusive monthly plans with unlimited revisions and an update every evening. The initial audit is free.</p>
-  <div class="plans">
+  <div class="rv plans">
     <article class="plan"><h4>Essential</h4><p class="for">To show up regularly on one network.</p>
       <div class="price">€150<small> / month</small></div>
       <ul><li>1 network: LinkedIn or Facebook</li><li>8 posts a month, with visuals</li><li>Monthly editorial calendar</li><li>Weekly and end-of-month reports</li></ul>
@@ -493,6 +542,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
   </div>
 </div></section>
 
+<!-- Section avis clients : à activer quand un vrai avis est reçu (retirer l'attribut hidden et remplir le texte).
+<section class="band light" id="avis" hidden><div class="wrap"><h2>What my clients say</h2><blockquote class="quote"><p>« … »</p><footer>Nom, poste, entreprise</footer></blockquote></div></section>
+-->
 <section class="band contact" id="contact"><div class="wrap">
   <div>
     <h2>Let's work together</h2>
@@ -515,7 +567,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
   </form>
 </div></section>
 
-<footer><div class="wrap"><span>© 2026 Lee O'neil Angelo · Freelance community manager · Madagascar</span><span>Your offer, made clear.</span></div></footer>
+<a class="btn y mcta" href="#contact">Get my free audit</a>
+<footer><div class="fgrid">
+  <div><p class="flogo">Lee O'neil <b>Angelo</b></p><p style="margin:0;max-width:34ch">Freelance community manager based in Madagascar. Your offer, made clear.</p></div>
+  <div><h4>The site</h4><a href="#apropos">About</a><a href="#competences">Tools</a><a href="#projets">Work</a><a href="#services">Services</a><a href="#tarifs">Pricing</a></div>
+  <div><h4>Contact me</h4><a href="https://wa.me/261389552709">WhatsApp</a><a href="mailto:leeoneilangelo0@gmail.com">E-mail</a><a href="https://www.linkedin.com/in/leeoneil-angelo">LinkedIn</a><a href="https://www.facebook.com/profile.php?id=61574592835854">Facebook</a><a href="../cv-lee-oneil-angelo-en.pdf" download>Download my resume</a></div>
+</div><div class="fbot"><span>© 2026 Lee O'neil Angelo</span><a href="#accueil">Back to top ↑</a></div></footer>
 
 <script>
 {
@@ -557,6 +614,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
   document.getElementById('ap-n').addEventListener('click',()=>go(1));
   pg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);});
   d.addEventListener('click',e=>{if(e.target===d)d.close();});
+}
+</script>
+<script>
+{
+  document.documentElement.classList.add('js');
+  const mb=document.querySelector('.menu-btn'), mn=document.getElementById('mnav');
+  if(mb){mb.addEventListener('click',()=>{const o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';});
+    mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu';}));}
+  const cta=document.querySelector('.mcta'), ct=document.getElementById('contact'), hero=document.getElementById('accueil');
+  if(cta&&'IntersectionObserver' in window){let inC=false,inH=true;const upd=()=>cta.classList.toggle('hide',inC||inH);
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===ct)inC=e.isIntersecting;if(e.target===hero)inH=e.isIntersecting;});upd();});io.observe(ct);io.observe(hero);}
+  const els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>ro.observe(e));}else els.forEach(e=>e.classList.add('in'));
+  const g=document.getElementById('gal'), gc=document.getElementById('gal-count');
+  if(g&&gc){const n=g.querySelectorAll('figure').length;const upd2=()=>{const w=g.querySelector('figure').offsetWidth+16;const i=Math.min(n,Math.round(g.scrollLeft/w)+1);gc.textContent=i+' / '+n;};g.addEventListener('scroll',upd2,{passive:true});upd2();}
 }
 </script>
 </body>

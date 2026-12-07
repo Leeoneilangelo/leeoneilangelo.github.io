@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html class="nojs" lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -290,6 +290,44 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
  .links{display:none}
 }
 @media(max-width:520px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat b{font-size:26px}.avail{bottom:4%;left:0}.steps{grid-template-columns:minmax(0,1fr)}.bubble{display:none}nav .btn{display:none}}
+
+/* --- refonte décembre --- */
+.menu-btn{display:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #666;background:transparent;color:var(--w);font:600 15px Inter,sans-serif;cursor:pointer}
+.menu-btn:hover{border-color:var(--y);color:var(--y)}
+.mnav{display:none}
+.mnav.open{display:grid;gap:4px;padding:8px max(5vw,18px) 18px;border-top:1px solid #444}
+.mnav a{color:var(--w);text-decoration:none;font-size:18px;padding:12px 0;border-bottom:1px solid #3d3d3d}
+.mnav a.btn{margin-top:12px;border:0;justify-content:center}
+.mcta{display:none}
+@media(max-width:900px){.menu-btn{display:inline-flex;align-items:center}
+.mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s,opacity .25s}
+.mcta.hide{transform:translateY(140%);opacity:0;pointer-events:none}
+body{padding-bottom:84px}}
+.soft{background:#f2f2f2;color:var(--ink)}
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-20px 0 40px}
+.jump span{font-size:14px;color:var(--mut2);margin-right:4px}
+.jump a{font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;border:1.5px solid #d6d6d6;border-radius:999px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center}
+.jump a:hover{border-color:var(--g);background:var(--g);color:var(--w)}
+.sub{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:8px 0 22px}
+.gal-wrap{position:relative}
+.gal-nav{position:absolute;inset:0;pointer-events:none;margin:0;display:block}
+.gal-nav button{position:absolute;top:calc(50% - 44px);pointer-events:auto;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.gal-nav #prev{left:-14px}.gal-nav #next{right:-14px}
+.gal-count{font-size:14px;color:var(--mut2);margin-top:6px;font-variant-numeric:tabular-nums}
+.docs{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))!important;gap:24px!important}
+.docs figcaption b{font-size:18px}
+footer .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;padding:44px max(5vw,18px) 24px;max-width:1240px;margin:0 auto}
+footer .fgrid h4{color:var(--w);font:700 16px "League Spartan",Inter,sans-serif;margin:0 0 12px}
+footer .fgrid a{display:block;color:var(--mut);text-decoration:none;padding:5px 0}
+footer .fgrid a:hover{color:var(--y)}
+footer .flogo{font:800 22px "League Spartan",sans-serif;color:var(--w);margin:0 0 8px}
+footer .flogo b{color:var(--y)}
+footer .fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid #3d3d3d;padding:18px max(5vw,18px);max-width:1240px;margin:0 auto}
+footer .fbot a{color:var(--y);text-decoration:none;font-weight:600}
+@media(max-width:700px){footer .fgrid{grid-template-columns:minmax(0,1fr)}.gal-nav #prev{left:4px}.gal-nav #next{right:4px}}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.mcta{transition:none}}
 </style>
 </head>
 <body>
@@ -299,7 +337,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
   <div class="links"><a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#contact">Contact</a></div>
   <a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
   <a class="btn y" href="#contact">Audit gratuit</a>
-</div></nav>
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
+</div>
+<div class="mnav" id="mnav"><a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#contact">Contact</a><a class="btn y" href="#contact">Demander mon audit gratuit</a></div></nav>
 
 <header class="band hero" id="accueil"><div class="wrap">
   <div>
@@ -313,6 +353,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
     </div>
     <div class="stats">
       <div class="stat"><b>1 an</b><span>d'expérience</span></div>
+      <div class="stat"><b>21,4&nbsp;%</b><span>d'engagement LinkedIn pour Norisix</span></div>
+      <div class="stat"><b>1&nbsp;087</b><span>vues sur un tuto vidéo</span></div>
     </div>
   </div>
   <div class="pic">
@@ -338,7 +380,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
     <h2>Mes outils au quotidien</h2>
     <p>Les outils que j'utilise pour créer, programmer et suivre vos contenus.</p>
   </div>
-  <div class="skills">
+  <div class="rv skills">
     <div class="sk"><h3>Création visuelle</h3><div class="chips"><span>Canva</span><span>Photoshop</span></div></div>
     <div class="sk"><h3>Vidéo et voix off</h3><div class="chips"><span>CapCut</span><span>ElevenLabs</span></div></div>
     <div class="sk"><h3>Rédaction assistée par l'IA</h3><div class="chips"><span>Claude Pro</span><span>ChatGPT</span></div><p style="color:var(--mut);font-size:14.5px;margin:14px 0 0">Chaque texte est relu et réécrit avec mes mots.</p></div>
@@ -353,7 +395,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
     <h2>Mon travail</h2>
     <p>Mon projet en cours pour Norisix, avec de vrais visuels, vidéos et documents, et d'autres créations pour mes clients.</p>
   </div>
-  <article class="proj">
+  <div class="jump" role="navigation" aria-label="Aller à"><span>Aller à :</span><a href="#resultats">Résultats</a><a href="#visuels">Visuels</a><a href="#videos">Vidéos</a><a href="#details">Projets en détail</a><a href="#documents">Documents</a></div>
+  <article class="rv proj">
     <div class="pv"><img src="real/appel-paris-1.jpg" alt="Visuel Norisix : Évaluer les risques des modèles d'IA" style="width:min(300px,100%);border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.3)"></div>
     <div class="pb">
       <img src="real/logo-norisix.png" alt="Norisix" width="186" height="44" style="display:block;height:30px;width:auto;margin-bottom:18px">
@@ -365,16 +408,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
     </div>
   </article>
 
-  <section class="case" aria-labelledby="case-t">
+  <section class="case" id="resultats" aria-labelledby="case-t">
     <h3 class="sub" id="case-t">Les résultats du premier mois</h3>
     <p class="lead2">Période d'essai du 11 novembre au 1er décembre 2026. Chiffres tirés des statistiques LinkedIn et Meta, présentés dans mon bilan mensuel et publiés avec l'accord de Norisix.</p>
     <div class="cgrid">
-      <div class="chart">
+      <div class="rv chart">
         <h4>Sur LinkedIn, la portée a presque triplé en trois semaines</h4>
         <p class="s">Impressions des posts de la page, par semaine</p>
         <div class="bars"><div><b>363</b><i style="height:37%"></i><span>Semaine 1</span></div><div><b>584</b><i style="height:59%"></i><span>Semaine 2</span></div><div><b>993</b><i style="height:100%"></i><span>Semaine 3</span></div></div>
       </div>
-      <div class="kpis">
+      <div class="rv kpis">
         <div class="kpi"><b>21,4&nbsp;%</b><p>d'engagement sur LinkedIn</p><small>La médiane des pages B2B est à 5,1&nbsp;% (Oktopost)</small></div>
         <div class="kpi"><b>1&nbsp;087</b><p>vues pour le tuto «&nbsp;courrier officiel&nbsp;» sur Facebook</p><small>982 personnes touchées avec une seule vidéo</small></div>
         <div class="kpi"><b>206</b><p>clics sur le post des coulisses de la journée IA chez AWS</p><small>Le post le plus vu et le plus cliqué du mois</small></div>
@@ -392,6 +435,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
     </div>
   </section>
 
+</div></section>
+
+<section class="band soft" id="visuels"><div class="wrap">
   <h3 class="sub">Visuels et carrousels</h3>
   <div class="gal-wrap">
     <div class="gal" id="gal" tabindex="0" aria-label="Galerie des visuels Norisix">
@@ -412,27 +458,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
       <figure><img src="real/mercredi-news-cta.jpg" alt="Dernière page : Abonnez-vous" loading="lazy" width="540" height="675"><figcaption>Dernière page « Mercredi News »</figcaption></figure>
       <figure><img src="real/affiche-eglise-shine.jpg" alt="Affiche : 7 Alahady ny Fiovana, Église Shine Amboasary Atsimo" loading="lazy" width="540" height="720"><figcaption>Affiche d'événement pour l'Église Shine Amboasary Atsimo</figcaption></figure>
     </div>
-    <div class="gal-nav"><button type="button" id="prev" aria-label="Visuel précédent">←</button><button type="button" id="next" aria-label="Visuel suivant">→</button></div>
+    <p class="gal-count" id="gal-count" aria-live="polite"></p><div class="gal-nav"><button type="button" id="prev" aria-label="Visuel précédent">←</button><button type="button" id="next" aria-label="Visuel suivant">→</button></div>
   </div>
 
-  <h3 class="sub" style="margin-top:56px">Vidéos tutoriels et motion design</h3>
+  <h3 class="sub" style="margin-top:56px" id="videos">Vidéos tutoriels et motion design</h3>
   <p class="cap2" style="margin:-8px 0 18px">Format vertical pour LinkedIn, Facebook et Reels, avec voix off.</p>
   <div class="vids" tabindex="0" aria-label="Galerie des vidéos">
-      <figure><video class="tuto" controls playsinline preload="none" poster="real/tuto-rdv.jpg" aria-label="Tuto « Préparer un rendez-vous client »"><source src="real/tuto-rdv.mp4" type="video/mp4"></video><figcaption><b>Tuto « Préparer un rendez-vous client »</b>43 s · voix off</figcaption></figure>
-      <figure><video class="tuto" controls playsinline preload="none" poster="real/tuto-chronologie.jpg" aria-label="Tuto « Chronologie d'un dossier avec Claude »"><source src="real/tuto-chronologie.mp4" type="video/mp4"></video><figcaption><b>Tuto « Chronologie d'un dossier avec Claude »</b>1 min 23 · pour les avocats</figcaption></figure>
-      <figure><video class="tuto" controls playsinline preload="none" poster="real/tuto-cabinet.jpg" aria-label="Tuto « Claude au secrétariat du cabinet »"><source src="real/tuto-cabinet.mp4" type="video/mp4"></video><figcaption><b>Tuto « Claude au secrétariat du cabinet »</b>1 min 15 · tri et réponses aux mails</figcaption></figure>
-      <figure><video class="tuto" controls playsinline preload="none" poster="real/tuto-courrier.jpg" aria-label="Tuto « Rédiger un courrier officiel avec l'IA »"><source src="real/tuto-courrier.mp4" type="video/mp4"></video><figcaption><b>Tuto « Rédiger un courrier officiel avec l'IA »</b>54 s · voix off</figcaption></figure>
-      <figure><video class="tuto" controls playsinline preload="none" poster="real/motion-algorithmes.jpg" aria-label="Motion design « Les likes ne disent pas tout »"><source src="real/motion-algorithmes.mp4" type="video/mp4"></video><figcaption><b>Motion design « Les likes ne disent pas tout »</b>1 min 12 · pour mon propre compte</figcaption></figure>
+      <figure><video class="tuto" controls playsinline preload="none" poster="real/poster-tuto-rdv.jpg" aria-label="Tuto « Préparer un rendez-vous client »"><source src="real/tuto-rdv.mp4" type="video/mp4"></video><figcaption><b>Tuto « Préparer un rendez-vous client »</b>43 s · voix off</figcaption></figure>
+      <figure><video class="tuto" controls playsinline preload="none" poster="real/poster-tuto-chronologie.jpg" aria-label="Tuto « Chronologie d'un dossier avec Claude »"><source src="real/tuto-chronologie.mp4" type="video/mp4"></video><figcaption><b>Tuto « Chronologie d'un dossier avec Claude »</b>1 min 23 · pour les avocats</figcaption></figure>
+      <figure><video class="tuto" controls playsinline preload="none" poster="real/poster-tuto-cabinet.jpg" aria-label="Tuto « Claude au secrétariat du cabinet »"><source src="real/tuto-cabinet.mp4" type="video/mp4"></video><figcaption><b>Tuto « Claude au secrétariat du cabinet »</b>1 min 15 · tri et réponses aux mails</figcaption></figure>
+      <figure><video class="tuto" controls playsinline preload="none" poster="real/poster-tuto-courrier.jpg" aria-label="Tuto « Rédiger un courrier officiel avec l'IA »"><source src="real/tuto-courrier.mp4" type="video/mp4"></video><figcaption><b>Tuto « Rédiger un courrier officiel avec l'IA »</b>54 s · voix off</figcaption></figure>
+      <figure><video class="tuto" controls playsinline preload="none" poster="real/poster-motion-algorithmes.jpg" aria-label="Motion design « Les likes ne disent pas tout »"><source src="real/motion-algorithmes.mp4" type="video/mp4"></video><figcaption><b>Motion design « Les likes ne disent pas tout »</b>1 min 12 · pour mon propre compte</figcaption></figure>
   </div>
 
-  <h3 class="sub" style="margin-top:56px">Deux projets racontés en détail</h3>
-  <div class="cases">
+</div></section>
+
+<section class="band light" id="details"><div class="wrap">
+  <h3 class="sub">Deux projets racontés en détail</h3>
+  <div class="rv cases">
     <a class="cs" href="realisations/tuto-courrier-officiel.html"><img src="real/tuto-courrier.jpg" alt="" loading="lazy"><div><b>Tuto « Rédiger un courrier officiel avec l'IA »</b><span>L'objectif, l'idée, le déroulé de la vidéo et mon travail.</span><em>Voir le projet →</em></div></a>
     <a class="cs" href="realisations/mercredi-news-cout-ia.html"><img src="real/news-cout-1.jpg" alt="" loading="lazy"><div><b>Carrousel Mercredi News « Le coût de l'IA »</b><span>De la veille de la semaine aux 5 pages publiées.</span><em>Voir le projet →</em></div></a>
   </div>
 
-  <h3 class="sub" style="margin-top:56px">Documents de travail</h3>
-  <div class="docs">
+  <h3 class="sub" style="margin-top:56px" id="documents">Documents de travail</h3>
+  <div class="rv docs">
         <figure><img src="real/doc-diagnostic.jpg" alt="Couverture : Diagnostic de communication" loading="lazy"><figcaption><b>Diagnostic de communication</b>Audit, marché, concurrents et SWOT</figcaption></figure>
         <figure><img src="real/doc-calendrier.jpg" alt="Couverture : Calendrier éditorial" loading="lazy"><figcaption><b>Calendrier éditorial</b>3 semaines, 9 publications</figcaption></figure>
         <button type="button" class="docbtn" data-set="revision" aria-haspopup="dialog"><figure><img src="real/doc-revision.jpg" alt="Couverture : Révision du calendrier éditorial" loading="lazy"><figcaption><b>Révision du calendrier</b>Après les retours de la direction<span class="open">Voir un aperçu →</span></figcaption></figure></button>
@@ -446,7 +495,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
     <h2>Ce que je peux faire pour vous</h2>
     <p>Vous n'avez pas le temps de publier, ou votre page est presque vide ? Je m'occupe de tout, de la stratégie aux posts publiés, en forfait mensuel.</p>
   </div>
-  <div class="grid">
+  <div class="rv grid">
     <article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FFDB00" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="#FFDB00"/></svg></div>
       <h3>Stratégie LinkedIn</h3><p>Positionnement, thèmes, ton, rythme de publication et calendrier éditorial semaine par semaine.</p></article>
     <article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FFDB00" stroke-width="2" stroke-linecap="round"><path d="M5 4h10l4 4v12H5z"/><path d="M9 11h6M9 15h6"/></svg></div>
@@ -457,7 +506,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
       <h3>Page entreprise et dirigeants</h3><p>Une page entreprise active et des profils de dirigeants qui inspirent confiance, pas seulement un seul compte.</p></article>
   </div>
   <h3 class="sub" style="margin-top:64px">Ma méthode de collaboration</h3>
-  <div class="steps">
+  <div class="rv steps">
     <div class="step"><div class="n">1</div><div class="line"></div><h3>On fait connaissance</h3><p>Je découvre tout de votre entreprise ou de votre marque. Je vous présente l'audit de vos réseaux, et on fixe ensemble les objectifs.</p><span class="free">Audit offert</span></div>
     <div class="step"><div class="n">2</div><div class="line"></div><h3>Stratégie et calendrier</h3><p>Je vous présente le plan de communication. Vous le validez ou le modifiez avec vos retours, puis je vous présente le calendrier éditorial.</p></div>
     <div class="step"><div class="n">3</div><div class="line"></div><h3>Un compte rendu chaque soir</h3><p>Chaque soir, vous savez ce qui a été fait dans la journée et quelle est la suite du travail.</p></div>
@@ -466,7 +515,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 
   <h3 class="sub" style="margin-top:72px" id="tarifs">Mes formules</h3>
   <p style="color:var(--mut);margin:-6px 0 30px">Des forfaits mensuels, tout compris, avec des modifications illimitées et un compte rendu chaque soir. L'audit de départ est offert.</p>
-  <div class="plans">
+  <div class="rv plans">
     <article class="plan"><h4>Essentiel</h4><p class="for">Pour être présent sur un réseau, régulièrement.</p>
       <div class="price">150&nbsp;€<small> / mois</small></div>
       <ul><li>1 réseau : LinkedIn ou Facebook</li><li>8 posts par mois, avec leurs visuels</li><li>Calendrier éditorial du mois</li><li>Bilan chaque semaine et en fin de mois</li></ul>
@@ -493,6 +542,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
   </div>
 </div></section>
 
+<!-- Section avis clients : à activer quand un vrai avis est reçu (retirer l'attribut hidden et remplir le texte).
+<section class="band light" id="avis" hidden><div class="wrap"><h2>Ce que disent mes clients</h2><blockquote class="quote"><p>« … »</p><footer>Nom, poste, entreprise</footer></blockquote></div></section>
+-->
 <section class="band contact" id="contact"><div class="wrap">
   <div>
     <h2>Travaillons ensemble</h2>
@@ -515,7 +567,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
   </form>
 </div></section>
 
-<footer><div class="wrap"><span>© 2026 Lee O'neil Angelo · Community manager freelance · Madagascar</span><span>Votre offre, expliquée en clair.</span></div></footer>
+<a class="btn y mcta" href="#contact">Demander mon audit gratuit</a>
+<footer><div class="fgrid">
+  <div><p class="flogo">Lee O'neil <b>Angelo</b></p><p style="margin:0;max-width:34ch">Community manager freelance, basé à Madagascar. Votre offre, expliquée en clair.</p></div>
+  <div><h4>Le site</h4><a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#services">Services</a><a href="#tarifs">Tarifs</a></div>
+  <div><h4>Me contacter</h4><a href="https://wa.me/261389552709">WhatsApp</a><a href="mailto:leeoneilangelo0@gmail.com">E-mail</a><a href="https://www.linkedin.com/in/leeoneil-angelo">LinkedIn</a><a href="https://www.facebook.com/profile.php?id=61574592835854">Facebook</a><a href="cv-lee-oneil-angelo.pdf" download>Télécharger mon CV</a></div>
+</div><div class="fbot"><span>© 2026 Lee O'neil Angelo</span><a href="#accueil">Retour en haut ↑</a></div></footer>
 
 <script>
 {
@@ -557,6 +614,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
   document.getElementById('ap-n').addEventListener('click',()=>go(1));
   pg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);});
   d.addEventListener('click',e=>{if(e.target===d)d.close();});
+}
+</script>
+<script>
+{
+  document.documentElement.classList.add('js');
+  const mb=document.querySelector('.menu-btn'), mn=document.getElementById('mnav');
+  if(mb){mb.addEventListener('click',()=>{const o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Fermer':'Menu';});
+    mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu';}));}
+  const cta=document.querySelector('.mcta'), ct=document.getElementById('contact'), hero=document.getElementById('accueil');
+  if(cta&&'IntersectionObserver' in window){let inC=false,inH=true;const upd=()=>cta.classList.toggle('hide',inC||inH);
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===ct)inC=e.isIntersecting;if(e.target===hero)inH=e.isIntersecting;});upd();});io.observe(ct);io.observe(hero);}
+  const els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>ro.observe(e));}else els.forEach(e=>e.classList.add('in'));
+  const g=document.getElementById('gal'), gc=document.getElementById('gal-count');
+  if(g&&gc){const n=g.querySelectorAll('figure').length;const upd2=()=>{const w=g.querySelector('figure').offsetWidth+16;const i=Math.min(n,Math.round(g.scrollLeft/w)+1);gc.textContent=i+' / '+n;};g.addEventListener('scroll',upd2,{passive:true});upd2();}
 }
 </script>
 </body>
