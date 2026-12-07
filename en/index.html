@@ -328,6 +328,32 @@ footer .fbot a{color:var(--y);text-decoration:none;font-weight:600}
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.mcta{transition:none}}
+
+/* --- dégradés jaune, gris, blanc --- */
+:root{--gy:linear-gradient(135deg,#FFE96A 0%,#FFDB00 45%,#F5C400 100%);--gg:linear-gradient(160deg,#3d3d3d 0%,#323232 45%,#262626 100%)}
+.hero{background:radial-gradient(ellipse 60% 70% at 85% 20%,rgba(255,219,0,.16),transparent 70%),linear-gradient(160deg,#3b3b3b 0%,#2c2c2c 60%,#242424 100%)}
+.dark{background:radial-gradient(ellipse 50% 60% at 100% 0%,rgba(255,219,0,.08),transparent 70%),var(--gg)}
+.light{background:linear-gradient(180deg,#ffffff 0%,#ffffff 55%,#f7f7f5 100%)}
+.soft{background:linear-gradient(180deg,#f7f7f5 0%,#ededeb 100%)}
+.contact{background:radial-gradient(ellipse 60% 80% at 0% 100%,rgba(255,255,255,.35),transparent 70%),var(--gy)}
+.btn.y{background:var(--gy);box-shadow:0 6px 18px rgba(245,196,0,.28)}
+.btn.y:hover{filter:brightness(1.04)}
+.contact .btn.y{background:var(--gg);color:var(--w);box-shadow:none}
+.contact form .btn.y{background:var(--gy);color:var(--g)}
+.stat{background:linear-gradient(160deg,#474747 0%,#363636 100%)}
+.stat b{background:var(--gy);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl{background:var(--gy)}
+.step .n{background:var(--gy)}
+.plan{background:linear-gradient(165deg,#444 0%,#343434 100%)}
+.plan.top{background:linear-gradient(170deg,#ffffff 0%,#f4f4f2 100%);box-shadow:0 0 0 3px rgba(255,219,0,.9),0 18px 40px rgba(0,0,0,.25)}
+.card{background:linear-gradient(170deg,#ffffff 0%,#ececea 100%)}
+.chart{background:var(--gg)!important}
+.bars div:last-child i{background:var(--gy)!important}
+.cs{background:var(--gg)!important}
+.proj .pv{background:var(--gy)!important}
+.proj{background:var(--gg)}
+footer{background:linear-gradient(180deg,#2a2a2a 0%,#1e1e1e 100%)}
+nav{background:linear-gradient(90deg,rgba(54,54,54,.95),rgba(40,40,40,.95))}
 </style>
 </head>
 <body>
