@@ -354,19 +354,29 @@ footer .fbot a{color:var(--y);text-decoration:none;font-weight:600}
 .proj{background:var(--gg)}
 footer{background:linear-gradient(180deg,#2a2a2a 0%,#1e1e1e 100%)}
 nav{background:linear-gradient(90deg,rgba(54,54,54,.95),rgba(40,40,40,.95))}
-</style>
+
+.avis{background:linear-gradient(180deg,#ffffff 0%,#f4f4f2 100%);color:var(--ink)}
+.avis .qwrap{display:grid;grid-template-columns:minmax(0,1fr);max-width:900px}
+.quote{position:relative;margin:28px 0 0;background:var(--gg,#323232);color:var(--w);border-radius:24px;padding:clamp(28px,4vw,48px) clamp(24px,4vw,52px) clamp(24px,3vw,36px)}
+.quote::before{content:"“";position:absolute;top:-34px;left:28px;font:800 120px/1 "League Spartan",Georgia,serif;color:var(--y)}
+.quote p{margin:0;font:600 clamp(19px,2.2vw,24px)/1.5 Inter,sans-serif}
+.quote footer{display:flex;align-items:center;gap:14px;margin-top:24px;padding:0;background:none;border:0}
+.quote .av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--gy,#FFDB00);color:var(--g);display:grid;place-items:center;font:800 18px "League Spartan",sans-serif}
+.quote cite{font-style:normal;display:block;font-weight:700;color:var(--w);font-size:16px}
+.quote small{display:block;color:var(--mut);font-size:14.5px}
+.avis .tr{color:var(--mut2);font-size:13.5px;margin:12px 0 0}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Lee O'neil Angelo", "jobTitle": "Community manager freelance", "description": "Community manager freelance : stratégie LinkedIn et Facebook, posts prêts à publier, carrousels et tutoriels vidéo pour les entreprises.", "url": "https://leeoneilangelo.github.io/", "image": "https://leeoneilangelo.github.io/photo-lee.jpg", "email": "mailto:leeoneilangelo0@gmail.com", "telephone": "+261389552709", "address": {"@type": "PostalAddress", "addressLocality": "Fianarantsoa", "addressCountry": "MG"}, "knowsLanguage": ["fr", "mg"], "knowsAbout": ["Community management", "LinkedIn", "Facebook", "Instagram", "Création de contenu", "Canva", "Photoshop", "CapCut"], "sameAs": ["https://www.linkedin.com/in/leeoneil-angelo", "https://www.facebook.com/profile.php?id=61574592835854"]}</script>
 </head>
 <body>
 
 <nav aria-label="Navigation principale"><div class="wrap">
   <a class="logo" href="#accueil">Lee O'neil <b>Angelo</b></a>
-  <div class="links"><a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#avis">Avis</a><a href="#contact">Contact</a></div>
   <a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
   <a class="btn y" href="#contact">Audit gratuit</a>
   <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
 </div>
-<div class="mnav" id="mnav"><a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#contact">Contact</a><a class="btn y" href="#contact">Demander mon audit gratuit</a></div></nav>
+<div class="mnav" id="mnav"><a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#avis">Avis</a><a href="#contact">Contact</a><a class="btn y" href="#contact">Demander mon audit gratuit</a></div></nav>
 
 <header class="band hero" id="accueil"><div class="wrap">
   <div>
@@ -569,9 +579,11 @@ nav{background:linear-gradient(90deg,rgba(54,54,54,.95),rgba(40,40,40,.95))}
   </div>
 </div></section>
 
-<!-- Section avis clients : à activer quand un vrai avis est reçu (retirer l'attribut hidden et remplir le texte).
-<section class="band light" id="avis" hidden><div class="wrap"><h2>Ce que disent mes clients</h2><blockquote class="quote"><p>« … »</p><footer>Nom, poste, entreprise</footer></blockquote></div></section>
--->
+<section class="band avis" id="avis"><div class="wrap qwrap">
+  <h2>Ce que disent mes clients</h2>
+  <blockquote class="quote rv"><p>J'ai eu le plaisir de travailler avec Angelo et j'ai pu voir à quel point il est bosseur : il s'investit à fond dans ce qu'il fait. C'est aussi un visionnaire, qui voit plus loin que la tâche du moment. Je le recommande sans hésiter !</p><footer><span class="av" aria-hidden="true">GA</span><span><cite>Gilles Harry Akakpo</cite><small>Cofondateur de Norisix</small></span></footer></blockquote>
+  
+</div></section>
 <section class="band contact" id="contact"><div class="wrap">
   <div>
     <h2>Travaillons ensemble</h2>
