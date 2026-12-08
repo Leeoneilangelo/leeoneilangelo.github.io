@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /collecteur/
 
 Sitemap: https://leeoneilangelo.github.io/sitemap.xml

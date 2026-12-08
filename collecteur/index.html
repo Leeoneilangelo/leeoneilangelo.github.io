@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Collecteur de contacts</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#323232;--y:#FFDB00;--ink:#1d1d1d;--mut:#666;--line:#dcdcdc;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:#f6f6f3}
+header{background:linear-gradient(135deg,#323232,#4a4a4a);color:#fff;padding:18px 16px}
+header .in{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font:800 24px 'League Spartan',sans-serif;margin:0}h1 b{color:var(--y)}
+header p{margin:2px 0 0;color:#cfcfcf;font-size:14px}
+.st{font-size:14px;display:flex;gap:8px;align-items:center;color:#ddd}.st i{width:9px;height:9px;border-radius:50%;background:#888}.st.ok i{background:#3ddc84}.st.warn i{background:var(--y)}
+main{max-width:1100px;margin:auto;padding:18px 16px 60px;display:grid;gap:18px}
+.two{display:grid;gap:18px;grid-template-columns:1fr 1fr}@media(max-width:820px){.two{grid-template-columns:1fr}}
+section{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px}
+h2{font:800 19px 'League Spartan',sans-serif;margin:0 0 6px}.hint{margin:0 0 12px;color:var(--mut);font-size:14px}
+textarea,input,select{width:100%;font:16px Inter,sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:220px;resize:vertical}
+.fiche{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:480px){.fiche{grid-template-columns:1fr}}
+.f label{display:block;font-size:13px;font-weight:600;color:#555;margin-bottom:3px}.f.w{grid-column:1/-1}
+.f.on input{background:#FFF6B8;border-color:#E6C200}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--g);background:#fff;color:var(--g);cursor:pointer}
+.btn.y{background:linear-gradient(135deg,#FFE84D,#FFDB00);border-color:#FFDB00}.btn.d{background:var(--g);color:#fff}.btn:disabled{opacity:.5}
+.msg{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:14px}.msg.ok{background:#e5f7ec;color:#146c3a}.msg.warn{background:#fff3cd;color:#7a5600}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}th,td{text-align:left;padding:8px;border-bottom:1px solid #eee;vertical-align:top}th{font-size:12px;color:var(--mut);text-transform:uppercase}
+.empty{color:var(--mut);font-size:14px;padding:10px 0}
+details{font-size:14px}details summary{cursor:pointer;font-weight:600}
+code{background:#f0f0f0;padding:1px 5px;border-radius:5px;font-size:13px;word-break:break-all}
+[hidden]{display:none!important}
+main>*,.two>*{min-width:0}
+</style></head><body>
+<header><div class="in"><div><h1>Collecteur de <b>contacts</b></h1><p>Colle, trie, vérifie : le contact part dans ta feuille Google Sheets.</p></div>
+<div class="st" id="st"><i></i><span>Non relié à Google Sheets</span></div></div></header>
+<main>
+<section id="setup">
+  <h2>Réglage : ton Google Form</h2>
+  <p class="hint">À faire une seule fois par appareil. Colle ici le <b>lien prérempli</b> de ton Google Form. Il reste enregistré uniquement dans ce navigateur.</p>
+  <input id="formUrl" type="url" placeholder="https://docs.google.com/forms/d/e/…/viewform?usp=pp_url&entry.…=test">
+  <div class="row"><button class="btn d" id="saveForm" type="button">Enregistrer</button><button class="btn" id="test" type="button" hidden>Envoyer une ligne de test</button></div>
+  <div class="msg" id="setMsg" hidden></div>
+</section>
+<div class="two">
+<section><h2>1. Colle le texte en vrac</h2><p class="hint">Page Contact d'un site, bas de page, profil Facebook, fiche d'annuaire…</p>
+  <textarea id="raw" aria-label="Texte en vrac" placeholder="Colle ici…"></textarea>
+  <div class="row"><button class="btn y" id="sort" type="button">Trier les infos</button><button class="btn" id="clear" type="button">Vider</button></div></section>
+<section><h2>2. Vérifie la fiche</h2><p class="hint">Les champs trouvés sont surlignés en jaune.</p>
+  <form class="fiche" id="fiche" autocomplete="off"></form>
+  <div class="row"><button class="btn d" id="add" type="button">Envoyer dans Google Sheets</button><button class="btn" id="reset" type="button">Effacer la fiche</button></div>
+  <div class="msg" id="msg" hidden role="status"></div></section>
+</div>
+<section><h2>3. Envoyés depuis cet appareil</h2><p class="hint">Historique local, pour repérer les doublons. Ta liste complète est dans Google Sheets.</p>
+  <div class="scroll"><table><thead><tr><th>Entreprise</th><th>Téléphone(s)</th><th>E-mail(s)</th><th>Statut</th><th>Envoyé le</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="empty" id="empty">Rien envoyé pour l'instant.</div>
+  <div class="row"><button class="btn" id="copy" type="button">Copier l'historique pour Sheets</button></div>
+</section>
+<section><details><summary>Changer de Google Form</summary><p class="hint" style="margin-top:8px">Formulaire actuel : <code id="cur">aucun</code></p><button class="btn" id="edit" type="button">Modifier le lien</button></details></section>
+</main>
+<script>
+const FIELDS=[["entreprise","Entreprise"],["contact","Contact"],["telephones","Téléphone(s)"],["emails","E-mail(s)"],["site","Site web"],["whatsapp","WhatsApp"],["facebook","Facebook"],["instagram","Instagram"],["linkedin","LinkedIn"],["autres","Autres réseaux"],["adresse","Adresse",1],["horaires","Horaires"],["secteur","Secteur"],["statut","Statut"],["notes","Notes",1],["source","Source"]];
+const ORDER=["entreprise","contact","telephones","emails","site","whatsapp","facebook","instagram","linkedin","autres","adresse","horaires","secteur","statut","notes","source","ajoute"];
+const STATUTS=["À contacter","Contacté","Audit envoyé","En discussion","Client","Pas intéressé"];
+const $=id=>document.getElementById(id);
+const uniq=a=>[...new Set(a.filter(Boolean))];
+/* ---------- tri du texte ---------- */
+function digits(s){return s.replace(/\D/g,"")}
+function fmtPhone(raw){
+  let d=digits(raw), plus=/^\s*(\+|00)/.test(raw);
+  if(raw.trim().startsWith("00")) d=d.slice(2);
+  if(plus||raw.trim().startsWith("00")){
+    if(d.startsWith("261")&&d.length===12) return "+261 "+d.slice(3,5)+" "+d.slice(5,7)+" "+d.slice(7,10)+" "+d.slice(10);
+    if(d.startsWith("33")&&d.length===11) return "+33 "+d[2]+" "+d.slice(3).replace(/(\d{2})(?=\d)/g,"$1 ");
+    return "+"+d;
+  }
+  if(/^03[2-9]\d{7}$/.test(d)) return "+261 "+d.slice(1,3)+" "+d.slice(3,5)+" "+d.slice(5,8)+" "+d.slice(8);
+  if(/^0[1-9]\d{8}$/.test(d)) return "+33 "+d[1]+" "+d.slice(2).replace(/(\d{2})(?=\d)/g,"$1 ");
+  return raw.trim();
+}
+function normUrl(u){u=u.replace(/[),.;:!?»"']+$/,"");if(!/^https?:\/\//i.test(u))u="https://"+u.replace(/^\/\//,"");return u}
+function extract(text){
+  const t=text.replace(/\r/g,"");
+  const lines=t.split(/\n+/).map(l=>l.trim()).filter(Boolean);
+  const out={};
+  const emails=uniq((t.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)||[]).map(e=>e.toLowerCase()));
+  const urlRe=/\b((?:https?:\/\/|www\.)[^\s<>"']+|(?:[a-z0-9-]+\.)*(?:facebook|fb|instagram|linkedin|tiktok|youtube|youtu|x|twitter|wa|pinterest)\.(?:com|me|be)\/[^\s<>"'·|]+|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|fr|mg|net|org|io|co|be|ch|ca|re|biz|info|shop|store)\b(?:\/[^\s<>"'·|]*)?)/gi;
+  let noMail=t; emails.forEach(e=>{noMail=noMail.split(e).join(" ")}); (t.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)||[]).forEach(e=>{noMail=noMail.split(e).join(" ")});
+  let urls=uniq((noMail.match(urlRe)||[]).map(normUrl));
+  const soc={facebook:[],instagram:[],linkedin:[],whatsapp:[],autres:[],site:[]};
+  urls.forEach(u=>{const h=u.toLowerCase();
+    if(/(^|\/\/|\.)(facebook|fb)\.(com|me)\//.test(h))soc.facebook.push(u);
+    else if(/instagram\.com\//.test(h))soc.instagram.push(u);
+    else if(/linkedin\.com\//.test(h))soc.linkedin.push(u);
+    else if(/wa\.me\/|whatsapp\.com\//.test(h))soc.whatsapp.push(u);
+    else if(/(tiktok|youtube|youtu|twitter|pinterest)\.|\/\/x\.com\//.test(h))soc.autres.push(u);
+    else soc.site.push(u);});
+  // téléphones : on retire d'abord e-mails et liens
+  let clean=noMail; (noMail.match(urlRe)||[]).forEach(u=>clean=clean.split(u).join(" "));
+  const phoneRe=/(?:\+|00)?\d[\d .\-()\/]{7,}\d/g;
+  const phones=uniq((clean.match(phoneRe)||[]).filter(p=>{const n=digits(p).length;return n>=9&&n<=15&&!/^\d{4}\s*[-–]\s*\d{4}$/.test(p.trim())}).map(fmtPhone));
+  const wa=soc.whatsapp.map(u=>{const m=u.match(/wa\.me\/(\d+)/i);return m?fmtPhone("+"+m[1]):u});
+  const waLine=lines.flatMap(l=>{const m=l.match(/whats\s?app[^0-9+]{0,20}((?:\+|00)?\d[\d .\-()]{7,}\d)/i);return m?[fmtPhone(m[1])]:[]});
+  out.telephones=phones.join(" · ");
+  out.emails=emails.join(" · ");
+  out.site=soc.site[0]||"";
+  out.facebook=soc.facebook[0]||"";
+  out.instagram=soc.instagram[0]||"";
+  out.linkedin=soc.linkedin[0]||"";
+  out.autres=uniq([...soc.autres,...soc.site.slice(1)]).join(" · ");
+  out.whatsapp=uniq([...wa,...waLine]).join(" · ");
+  // horaires
+  out.horaires=uniq(lines.filter(l=>/(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|lun\.|mar\.|ven\.|sam\.|ouvert|horaires)/i.test(l)&&/\d{1,2}\s?(h|:)\s?\d{0,2}/i.test(l))).join(" · ");
+  // contact
+  const cm=t.match(/(?:g[ée]rant[e]?|directeur|directrice|fondat(?:eur|rice)|co-?fondat(?:eur|rice)|responsable|contact|ceo|pdg|dirigeant[e]?|manager)\s*[:：-]\s*((?:m\.|mme|mr|mrs|ms|dr)?\.?[ \t]*[A-ZÀ-Ý][\p{L}'’-]+(?:[ \t]+[A-ZÀ-Ý][\p{L}'’-]+){0,3})/iu)
+         ||t.match(/\b(?:M\.|Mme|Madame|Monsieur|Mr|Mrs)[ \t]+([A-ZÀ-Ý][\p{L}'’-]+(?:[ \t]+[A-ZÀ-Ý][\p{L}'’-]+){0,2})/u);
+  out.contact=cm?cm[cm.length-1].trim():"";
+  // entreprise
+  const legal=/\b(SARL|SAS|SASU|EURL|SA|SNC|SCI|SARLU|Ltd|LLC|Inc|GmbH|Group|Groupe|Agence|Cabinet|Société|Ets|Établissements|Studio|Boulangerie|Restaurant|Hôtel|Hotel|Clinique|École|Ecole|Association)\b/;
+  let ent=lines.find(l=>legal.test(l)&&l.length<80&&!/@|https?:|www\./i.test(l));
+  if(!ent){const dom=(soc.site[0]||"").replace(/^https?:\/\/(www\.)?/i,"").split(/[\/.]/)[0]||(emails[0]&&!/gmail|yahoo|hotmail|outlook|live|icloud|orange|free|laposte/i.test(emails[0])?emails[0].split("@")[1].split(".")[0]:"");
+    ent=dom?dom.replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase()):(lines[0]&&lines[0].length<60&&!/[@\d]{3}/.test(lines[0])?lines[0]:"");}
+  out.entreprise=(ent||"").replace(/\s{2,}/g," ");
+  // adresse
+  const adrRe=/\b(\d{1,4}\s?(bis|ter)?,?\s+)?(rue|avenue|av\.|bd|boulevard|chemin|route|place|allée|impasse|quai|cours|lot|lotissement|bp|b\.p\.|quartier|immeuble|résidence|zone|cité)\b|\b\d{5}\s+[A-ZÉÈa-zéè]|\bcedex\b|\b(antananarivo|tananarive|fianarantsoa|toamasina|mahajanga|toliara|antsirabe|ambositra|antsiranana|nosy be)\b/i;
+  out.adresse=uniq(lines.filter(l=>l!==out.entreprise&&l!==lines[0]&&adrRe.test(l)&&!/@/.test(l)&&!/(lun|mar|mer|jeu|ven|sam|dim)[a-z]*\b.*\d{1,2}\s?h/i.test(l)).map(l=>l.replace(/^(adresse|address|siège|siege)\s*[:：-]\s*/i,""))).slice(0,2).join(" · ");
+  out.source=soc.site[0]||soc.facebook[0]||"";
+  return out;
+}
+
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+$("fiche").innerHTML=FIELDS.map(([k,l,w])=>`<div class="f${w?" w":""}" id="w-${k}"><label for="k-${k}">${l}</label>${k==="statut"?`<select id="k-statut">${STATUTS.map(s=>`<option>${s}</option>`).join("")}</select>`:`<input id="k-${k}">`}</div>`).join("");
+function show(id,cls,t){const m=$(id);m.hidden=false;m.className="msg "+cls;m.textContent=t}
+function setFiche(o,mark){FIELDS.forEach(([k])=>{const v=o[k]||"";if(k==="statut"){$("k-statut").value=v||STATUTS[0];return}$("k-"+k).value=v;$("w-"+k).classList.toggle("on",!!(mark&&v))})}
+function getFiche(){const o={};FIELDS.forEach(([k])=>o[k]=$("k-"+k).value.trim());return o}
+document.addEventListener("input",e=>{const w=e.target.closest(".f");if(w)w.classList.remove("on")});
+
+/* ---- réglage du formulaire ---- */
+function parseForm(u){const m=String(u).match(/docs\.google\.com\/forms\/d\/e\/([A-Za-z0-9_-]+)\/[^?]*\?[^#]*?(entry\.\d+)=/);return m?{id:m[1],entry:m[2]}:null}
+let form=LS.get("collecteur-form",null);
+function applyForm(){const st=$("st");if(form){st.className="st ok";st.querySelector("span").textContent="Relié à Google Sheets";$("setup").hidden=true;$("cur").textContent="…/"+form.id.slice(-10)+" ("+form.entry+")"}
+  else{st.className="st warn";st.querySelector("span").textContent="Google Form à régler";$("setup").hidden=false;$("cur").textContent="aucun"}}
+$("saveForm").onclick=()=>{const f=parseForm($("formUrl").value.trim());if(!f){show("setMsg","warn","Lien non reconnu. Dans Google Forms : ⋮ → Obtenir le lien prérempli → tape « test » → Obtenir le lien → Copier le lien.");return}
+  form=f;LS.set("collecteur-form",f);show("setMsg","ok","Enregistré. Envoie une ligne de test pour vérifier.");$("test").hidden=false;$("st").className="st ok";$("st").querySelector("span").textContent="Relié à Google Sheets"};
+$("edit").onclick=()=>{$("setup").hidden=false;$("formUrl").value="";$("setup").scrollIntoView({behavior:"smooth"})};
+function rowText(o){return ORDER.map(k=>String(o[k]||"").replace(/[\t\r\n]+/g," ").trim()).join("\t")}
+async function send(o){const body=new URLSearchParams();body.append(form.entry,rowText(o));
+  await fetch("https://docs.google.com/forms/d/e/"+form.id+"/formResponse",{method:"POST",mode:"no-cors",body});}
+$("test").onclick=async()=>{try{await send({entreprise:"TEST — à supprimer",statut:"À contacter",ajoute:today()});show("setMsg","ok","Ligne de test envoyée. Vérifie qu'elle apparaît dans ta feuille, puis supprime-la.");setTimeout(()=>{$("setup").hidden=true;applyForm()},4000)}catch(e){show("setMsg","warn","Envoi impossible : vérifie ta connexion internet.")}};
+const today=()=>new Date().toISOString().slice(0,10);
+
+/* ---- tri ---- */
+$("sort").onclick=()=>{const t=$("raw").value;if(!t.trim()){show("msg","warn","Colle d'abord un texte.");return}
+  const o=extract(t);setFiche(o,true);const n=FIELDS.filter(([k])=>o[k]).length;if(!dupWarn(o))show("msg",n?"ok":"warn",n?n+" champ(s) trouvé(s). Vérifie la fiche.":"Rien de reconnu : remplis la fiche à la main.")};
+$("clear").onclick=()=>{$("raw").value="";$("raw").focus()};
+$("reset").onclick=()=>{setFiche({},false);$("msg").hidden=true};
+
+/* ---- historique + doublons ---- */
+let hist=LS.get("collecteur-hist",[]);
+const keys=v=>uniq(String(v||"").split("·").map(x=>digits(x).length>=9?digits(x).slice(-9):x.trim().toLowerCase()));
+function dupOf(o){const n=new Set([...keys(o.entreprise),...keys(o.telephones),...keys(o.emails)]);return hist.find(h=>[...keys(h.entreprise),...keys(h.telephones),...keys(h.emails)].some(k=>n.has(k)))}
+function dupWarn(o){const d=dupOf(o);if(d)show("msg","warn","Attention : « "+(d.entreprise||"ce contact")+" » a déjà été envoyé le "+d.ajoute+" (même nom, téléphone ou e-mail).");return d}
+function render(){$("tb").innerHTML=hist.slice(0,200).map(h=>`<tr><td><b>${esc(h.entreprise)}</b></td><td>${esc(h.telephones).split(" · ").join("<br>")}</td><td>${esc(h.emails).split(" · ").join("<br>")}</td><td>${esc(h.statut)}</td><td>${esc(h.ajoute)}</td></tr>`).join("");$("empty").hidden=hist.length>0}
+$("copy").onclick=async()=>{if(!hist.length)return;const head=["Entreprise","Contact","Téléphones","E-mails","Site web","WhatsApp","Facebook","Instagram","LinkedIn","Autres réseaux","Adresse","Horaires","Secteur","Statut","Notes","Source","Ajouté le"].join("\t");
+  try{await navigator.clipboard.writeText([head,...hist.map(rowText)].join("\n"));show("msg","ok","Copié : colle-le dans Google Sheets.")}catch(e){show("msg","warn","Copie refusée par le navigateur.")}};
+
+/* ---- envoi ---- */
+let pending="";
+$("add").onclick=async()=>{const o=getFiche();if(!["entreprise","contact","telephones","emails","site","facebook","instagram","linkedin","whatsapp"].some(k=>o[k])){show("msg","warn","La fiche est vide.");return}
+  if(!form){show("msg","warn","Règle d'abord ton Google Form (en haut de la page).");$("setup").hidden=false;$("setup").scrollIntoView({behavior:"smooth"});return}
+  const key=JSON.stringify(o);if(dupOf(o)&&pending!==key){pending=key;dupWarn(o);$("msg").textContent+=" Reclique pour l'envoyer quand même.";return}
+  o.ajoute=today();$("add").disabled=true;show("msg","ok","Envoi…");
+  try{await send(o);pending="";hist.unshift(o);LS.set("collecteur-hist",hist);render();setFiche({},false);$("raw").value="";show("msg","ok","Envoyé dans Google Sheets ✔")}
+  catch(e){show("msg","warn","Envoi impossible : vérifie ta connexion internet, puis réessaie.")}
+  $("add").disabled=false};
+applyForm();render();
+</script>
+</body></html>
