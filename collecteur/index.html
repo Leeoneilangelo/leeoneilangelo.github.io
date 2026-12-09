@@ -1,7 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>Collecteur de contacts</title>
-<link rel="icon" href="../favicon.svg">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#323232">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Collecteur">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--g:#323232;--y:#FFDB00;--ink:#1d1d1d;--mut:#666;--line:#dcdcdc;--card:#fff}
@@ -24,16 +31,31 @@ textarea{min-height:220px;resize:vertical}
 .btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--g);background:#fff;color:var(--g);cursor:pointer}
 .btn.y{background:linear-gradient(135deg,#FFE84D,#FFDB00);border-color:#FFDB00}.btn.d{background:var(--g);color:#fff}.btn:disabled{opacity:.5}
 .msg{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:14px}.msg.ok{background:#e5f7ec;color:#146c3a}.msg.warn{background:#fff3cd;color:#7a5600}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}th,td{text-align:left;padding:8px;border-bottom:1px solid #eee;vertical-align:top}th{font-size:12px;color:var(--mut);text-transform:uppercase}
 .empty{color:var(--mut);font-size:14px;padding:10px 0}
 details{font-size:14px}details summary{cursor:pointer;font-weight:600}
 code{background:#f0f0f0;padding:1px 5px;border-radius:5px;font-size:13px;word-break:break-all}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.card h3{font:800 17px 'League Spartan',sans-serif;margin:0;overflow-wrap:anywhere}
+.tag{font-size:12px;font-weight:600;background:#FFF3B0;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.card .who{font-size:14px;color:var(--mut)}.card .ln{font-size:14px;overflow-wrap:anywhere}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.act{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;font:600 14px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--g);color:var(--g);background:#fff}
+.act.wa{background:#25D366;border-color:#25D366;color:#fff}.act.call{background:var(--g);color:#fff}
+.act svg{width:16px;height:16px;fill:currentColor}
+.card .date{font-size:12px;color:var(--mut);margin-top:2px}
+#hq{margin-bottom:12px}
+.install{display:flex;align-items:center;gap:12px;background:var(--g);color:#fff;border-radius:18px;padding:12px 14px}
+.install img{border-radius:10px;flex:none}.install div{flex:1;min-width:0;display:flex;flex-direction:column;font-size:14px}.install span{color:#cfcfcf;font-size:13px}
+.install .x{background:none;border:0;color:#bbb;font-size:26px;line-height:1;cursor:pointer;min-width:36px;min-height:44px}
+@media(display-mode:standalone){header{padding-top:max(18px,env(safe-area-inset-top))}}
 [hidden]{display:none!important}
 main>*,.two>*{min-width:0}
 </style></head><body>
 <header><div class="in"><div><h1>Collecteur de <b>contacts</b></h1><p>Colle, trie, vérifie : le contact part dans ta feuille Google Sheets.</p></div>
 <div class="st" id="st"><i></i><span>Non relié à Google Sheets</span></div></div></header>
 <main>
+<div class="install" id="install" hidden><img src="icon-192.png" alt="" width="44" height="44"><div><b>Installe le Collecteur</b><span id="installTxt">Sur ton écran d'accueil, comme une vraie appli.</span></div><button class="btn y" id="installBtn" type="button">Installer</button><button class="x" id="installX" type="button" aria-label="Fermer">×</button></div>
 <section id="setup">
   <h2>Réglage : ton Google Form</h2>
   <p class="hint">À faire une seule fois par appareil. Colle ici le <b>lien prérempli</b> de ton Google Form. Il reste enregistré uniquement dans ce navigateur.</p>
@@ -50,8 +72,9 @@ main>*,.two>*{min-width:0}
   <div class="row"><button class="btn d" id="add" type="button">Envoyer dans Google Sheets</button><button class="btn" id="reset" type="button">Effacer la fiche</button></div>
   <div class="msg" id="msg" hidden role="status"></div></section>
 </div>
-<section><h2>3. Envoyés depuis cet appareil</h2><p class="hint">Historique local, pour repérer les doublons. Ta liste complète est dans Google Sheets.</p>
-  <div class="scroll"><table><thead><tr><th>Entreprise</th><th>Téléphone(s)</th><th>E-mail(s)</th><th>Statut</th><th>Envoyé le</th></tr></thead><tbody id="tb"></tbody></table></div>
+<section><h2>3. Envoyés depuis cet appareil</h2><p class="hint">Pour repérer les doublons et contacter vite. Ta liste complète est dans Google Sheets.</p>
+  <input id="hq" type="search" placeholder="Rechercher un contact envoyé…" aria-label="Rechercher dans l'historique" hidden>
+  <div class="cards" id="cards"></div>
   <div class="empty" id="empty">Rien envoyé pour l'instant.</div>
   <div class="row"><button class="btn" id="copy" type="button">Copier l'historique pour Sheets</button></div>
 </section>
@@ -161,7 +184,32 @@ let hist=LS.get("collecteur-hist",[]);
 const keys=v=>uniq(String(v||"").split("·").map(x=>digits(x).length>=9?digits(x).slice(-9):x.trim().toLowerCase()));
 function dupOf(o){const n=new Set([...keys(o.entreprise),...keys(o.telephones),...keys(o.emails)]);return hist.find(h=>[...keys(h.entreprise),...keys(h.telephones),...keys(h.emails)].some(k=>n.has(k)))}
 function dupWarn(o){const d=dupOf(o);if(d)show("msg","warn","Attention : « "+(d.entreprise||"ce contact")+" » a déjà été envoyé le "+d.ajoute+" (même nom, téléphone ou e-mail).");return d}
-function render(){$("tb").innerHTML=hist.slice(0,200).map(h=>`<tr><td><b>${esc(h.entreprise)}</b></td><td>${esc(h.telephones).split(" · ").join("<br>")}</td><td>${esc(h.emails).split(" · ").join("<br>")}</td><td>${esc(h.statut)}</td><td>${esc(h.ajoute)}</td></tr>`).join("");$("empty").hidden=hist.length>0}
+const I={tel:'<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',wa:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.4-.5-1-1.6-1-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>',mail:'<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>'};
+const first=v=>String(v||"").split(" · ")[0].trim();
+function waNum(h){let n=first(h.whatsapp);if(!n){const m=String(h.telephones||"").split(" · ").find(x=>/^\+261 3/.test(x)||/^\+33 [67]/.test(x));n=m||""}return digits(n)}
+function fmtDate(d){const m=String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+"/"+m[2]+"/"+m[1]:esc(d)}
+function render(){const q=($("hq").value||"").toLowerCase().trim();
+  const list=hist.filter(h=>!q||Object.values(h).join(" ").toLowerCase().includes(q)).slice(0,200);
+  $("cards").innerHTML=list.map(h=>{const tel=first(h.telephones),wa=waNum(h),mail=first(h.emails);
+    return `<article class="card"><div class="top"><h3>${esc(h.entreprise||h.contact||"Sans nom")}</h3><span class="tag">${esc(h.statut||"À contacter")}</span></div>
+    ${h.entreprise&&h.contact?`<div class="who">${esc(h.contact)}</div>`:""}
+    ${h.telephones?`<div class="ln">${esc(h.telephones)}</div>`:""}${h.emails?`<div class="ln">${esc(h.emails)}</div>`:""}
+    <div class="acts">${tel?`<a class="act call" href="tel:${esc(digits(tel)?(tel.startsWith("+")?"+":"")+digits(tel):"")}">${I.tel}Appeler</a>`:""}${wa?`<a class="act wa" href="https://wa.me/${wa}" target="_blank" rel="noopener">${I.wa}WhatsApp</a>`:""}${mail?`<a class="act" href="mailto:${esc(mail)}">${I.mail}E-mail</a>`:""}</div>
+    <div class="date">Envoyé le ${fmtDate(h.ajoute)}</div></article>`}).join("");
+  $("empty").hidden=hist.length>0;$("empty").textContent="Rien envoyé pour l'instant.";$("hq").hidden=hist.length<4;
+  if(hist.length&&!list.length){$("empty").hidden=false;$("empty").textContent="Aucun contact ne correspond."}}
+$("hq").addEventListener("input",render);
+/* ---- installation ---- */
+let deferred=null;const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+const iOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+function showInstall(){if(standalone||LS.get("collecteur-noinstall",false))return;$("install").hidden=false}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;showInstall()});
+if(iOS&&!standalone){$("installTxt").textContent="Dans Safari : touche Partager ⬆️ puis « Sur l'écran d'accueil ».";$("installBtn").hidden=true;showInstall()}
+$("installBtn").onclick=async()=>{if(!deferred){$("installTxt").textContent="Ouvre le menu ⋮ de Chrome puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».";return}
+  deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==="accepted")$("install").hidden=true};
+$("installX").onclick=()=>{$("install").hidden=true;LS.set("collecteur-noinstall",true)};
+addEventListener("appinstalled",()=>{$("install").hidden=true});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 $("copy").onclick=async()=>{if(!hist.length)return;const head=["Entreprise","Contact","Téléphones","E-mails","Site web","WhatsApp","Facebook","Instagram","LinkedIn","Autres réseaux","Adresse","Horaires","Secteur","Statut","Notes","Source","Ajouté le"].join("\t");
   try{await navigator.clipboard.writeText([head,...hist.map(rowText)].join("\n"));show("msg","ok","Copié : colle-le dans Google Sheets.")}catch(e){show("msg","warn","Copie refusée par le navigateur.")}};
 
