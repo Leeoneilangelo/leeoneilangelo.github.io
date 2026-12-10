@@ -1,5 +1,5 @@
 // Stats : fonctionne aussi hors connexion (l'envoi vers Sheets demande internet)
-const CACHE = 'stats-v1';
+const CACHE = 'stats-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
