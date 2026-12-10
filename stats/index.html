@@ -162,9 +162,9 @@ code{background:#f0f0f0;padding:1px 5px;border-radius:5px;font-size:13px;word-br
   <div class="msg" id="setMsg" hidden></div>
 
   <h3 style="margin-top:22px">Nouveau téléphone : récupérer mes données</h3>
-  <p class="hint">Pour retrouver tes chiffres sur un autre appareil, l'appli lit ta feuille. Il faut la « publier » une fois en CSV : dans Google Sheets, <b>Fichier → Partager → Publier sur le Web</b>, choisis l'onglet <b>Réponses au formulaire 1</b> et le format <b>CSV</b>, puis <b>Publier</b> et copie le lien.</p>
-  <label for="csvUrl">Lien CSV publié</label>
-  <input id="csvUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/…/pub?gid=…&single=true&output=csv">
+  <p class="hint">Pour retrouver tes chiffres sur un autre appareil, l'appli lit ta feuille. Il faut la « publier » une fois en CSV : dans Google Sheets, <b>Fichier → Partager → Publier sur le Web</b>, choisis l'onglet <b>Stats posts</b> et le format <b>CSV</b>, puis <b>Publier</b> et copie le lien. Fais de même pour l'onglet <b>Stats abonnés</b>. Ne publie pas les autres onglets : ils contiennent tes contacts de prospection.</p>
+  <label for="csvUrl">Liens CSV publiés (un par ligne)</label>
+  <textarea id="csvUrl" rows="3" placeholder="https://docs.google.com/spreadsheets/d/e/…/pub?gid=…&amp;single=true&amp;output=csv"></textarea>
   <div class="row"><button class="btn d" id="importCsv" type="button">Récupérer depuis Google Sheets</button></div>
   <div class="msg" id="impMsg" hidden></div>
 
@@ -378,15 +378,18 @@ function csvParse(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.lengt
   if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
   else if(ch==='"')q=true;else if(ch===","){row.push(f);f=""}else if(ch==="\n"){row.push(f);rows.push(row);row=[];f=""}else if(ch!=="\r")f+=ch}
   if(f||row.length){row.push(f);rows.push(row)}return rows}
-$("importCsv").onclick=async()=>{const u=$("csvUrl").value.trim();if(!/^https:\/\/docs\.google\.com\/spreadsheets\/.+output=csv/.test(u)){show("impMsg","warn","Colle le lien CSV publié (il finit par output=csv).");return}
-  LS.set("stats-csv",u);show("impMsg","ok","Lecture de la feuille…");
-  try{const t=await (await fetch(u,{cache:"no-store"})).text();const rows=csvParse(t);let np=0,na=0;
-    const have=new Set([...posts,...abos].map(r=>r.id));
-    for(const r of rows){for(const cell of r){if(!cell.startsWith("STAT1\t"))continue;const p=cell.split("\t");
-      if(p[1]==="P"&&p.length>=16){const o={dRel:p[2],client:p[3],reseau:p[4],titre:p[5],dPub:p[6],format:p[7],id:p[15],ts:0};NUMS.forEach((k,i)=>o[k]=n(p[8+i]));if(!have.has(o.id)){posts.push(o);have.add(o.id);np++}}
-      else if(p[1]==="A"&&p.length>=7){const o={dRel:p[2],client:p[3],reseau:p[4],abos:n(p[5]),id:p[6],ts:0};if(!have.has(o.id)){abos.push(o);have.add(o.id);na++}}}}
-    saveAll();fillClients();renderTodo();show("impMsg","ok",`Récupéré : ${np} relevé(s) de posts et ${na} relevé(s) d'abonnés.`)}
-  catch(e){show("impMsg","warn","Lecture impossible. Vérifie que la feuille est bien publiée en CSV et que tu as internet.")}};
+const frIso=v=>{const m=String(v||"").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?m[3]+"-"+pad(m[2])+"-"+pad(m[1]):String(v||"").slice(0,10)};
+$("importCsv").onclick=async()=>{const urls=$("csvUrl").value.split(/\s+/).filter(Boolean);
+  if(!urls.length||!urls.every(u=>/^https:\/\/docs\.google\.com\/spreadsheets\/.+output=csv/.test(u))){show("impMsg","warn","Colle le ou les liens CSV publiés (ils finissent par output=csv).");return}
+  LS.set("stats-csv",urls.join("\n"));show("impMsg","ok","Lecture de la feuille…");
+  try{let np=0,na=0;const have=new Set([...posts,...abos].map(r=>r.id));
+    for(const u of urls){const rows=csvParse(await (await fetch(u,{cache:"no-store"})).text());if(!rows.length)continue;
+      const h=rows[0].map(x=>x.trim().toLowerCase());const isAbo=h.includes("abonnés")&&!h.includes("post");
+      for(const r of rows.slice(1)){if(!r[0])continue;
+        if(isAbo){const o={dRel:frIso(r[0]),client:r[1],reseau:r[2],abos:n(r[3]),id:r[4]||uid(),ts:0};if(!have.has(o.id)){abos.push(o);have.add(o.id);na++}}
+        else if(r.length>=13){const o={dRel:frIso(r[0]),client:r[1],reseau:r[2],titre:r[3],dPub:frIso(r[4]),format:r[5],id:r[13]||uid(),ts:0};NUMS.forEach((k,i)=>o[k]=n(r[6+i]));if(!have.has(o.id)){posts.push(o);have.add(o.id);np++}}}}
+    saveAll();fillClients();renderTodo();checkWeek();show("impMsg","ok",`Récupéré : ${np} relevé(s) de posts et ${na} relevé(s) d'abonnés.`)}
+  catch(e){show("impMsg","warn","Lecture impossible. Vérifie que les onglets sont bien publiés en CSV et que tu as internet.")}};
 $("exportCsv").onclick=()=>{const h=["type","date_releve","client","reseau","post","date_publication","format","portee","vues","likes","commentaires","partages","clics","messages","abonnes","engagement_%"];
   const q=v=>{v=String(v==null?"":v);return /[",;\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const L=[h.join(";"),...posts.map(r=>["post",r.dRel,r.client,r.reseau,r.titre,r.dPub,r.format,...NUMS.map(k=>n(r[k])),"",String(Math.round(er(r)*10)/10).replace(".",",")].map(q).join(";")),...abos.map(r=>["abonnes",r.dRel,r.client,r.reseau,"","","","","","","","","","",r.abos,""].map(q).join(";"))];
