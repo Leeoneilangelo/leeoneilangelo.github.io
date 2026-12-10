@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Stats · Bilan des réseaux</title>
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#323232">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stats">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#323232;--y:#FFDB00;--ink:#1d1d1d;--mut:#666;--line:#dcdcdc;--card:#fff;--ok:#146c3a;--bad:#a1360e;
+  --fb:#1877F2;--ig:#C13584;--li:#0A66C2;--tt:#111}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:#f6f6f3;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(135deg,#323232,#4a4a4a);color:#fff;padding:16px;padding-top:max(16px,env(safe-area-inset-top))}
+header .in{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font:800 24px 'League Spartan',sans-serif;margin:0}h1 b{color:var(--y)}
+header p{margin:2px 0 0;color:#cfcfcf;font-size:14px}
+.st{font-size:13px;display:flex;gap:8px;align-items:center;color:#ddd}.st i{width:9px;height:9px;border-radius:50%;background:#888}.st.ok i{background:#3ddc84}.st.warn i{background:var(--y)}
+main{max-width:1000px;margin:auto;padding:16px;display:grid;gap:16px}
+main>*{min-width:0}
+section{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+h2{font:800 20px 'League Spartan',sans-serif;margin:0 0 6px}h3{font:800 17px 'League Spartan',sans-serif;margin:0 0 8px}
+.hint{margin:0 0 12px;color:var(--mut);font-size:14px}
+label{display:block;font-size:13px;font-weight:600;color:#555;margin-bottom:4px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink);min-height:44px}
+input:focus,select:focus{outline:3px solid #FFE84D;border-color:#E6C200}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.w{grid-column:1/-1}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--g);background:#fff;color:var(--g);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.y{background:linear-gradient(135deg,#FFE84D,#FFDB00);border-color:#FFDB00}.btn.d{background:var(--g);color:#fff}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.5}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:40px;padding:0 14px;font:600 14px Inter,sans-serif;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#fff}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.seg{display:flex;background:#eee;border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:none;border-radius:999px;min-height:38px;font:600 14px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.msg{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:14px}.msg.ok{background:#e5f7ec;color:var(--ok)}.msg.warn{background:#fff3cd;color:#7a5600}
+.list{display:grid;gap:10px}
+.item{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;background:#fff;min-width:0}
+.item .t{flex:1;min-width:0}.item .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item small{color:var(--mut);font-size:13px}
+.er{font:800 18px 'League Spartan',sans-serif;white-space:nowrap}
+.empty{color:var(--mut);font-size:14px;padding:6px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+.kpi span{display:block;font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.kpi b{display:block;font:800 26px 'League Spartan',sans-serif;margin:2px 0}
+.kpi small{font-size:13px;font-weight:600}.up{color:var(--ok)}.down{color:var(--bad)}.flat{color:var(--mut)}
+.weeknav{display:flex;align-items:center;gap:8px;justify-content:space-between}.weeknav>div{flex:1;min-width:0}.weeknav .btn{flex:none;width:44px;padding:0}
+.weeknav b{font:800 18px 'League Spartan',sans-serif}
+.top{display:grid;gap:10px}
+.post{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.post .rk{font:800 24px 'League Spartan',sans-serif;color:#8A7400;width:28px;text-align:center}
+.post .t{min-width:0}.post .t b{display:block;overflow-wrap:anywhere}.post small{color:var(--mut);font-size:13px}
+.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;font-size:14px}
+.bar .tr{background:#eee;border-radius:999px;height:12px;overflow:hidden}.bar .tr i{display:block;height:100%;background:var(--g);border-radius:999px}
+.insights{margin:0;padding-left:20px}.insights li{margin:4px 0}
+.banner{background:var(--y);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.banner b{font-family:'League Spartan',sans-serif;font-size:17px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1.5px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs .in{display:flex;max-width:600px;width:100%}
+nav.tabs button{flex:1;border:0;background:none;min-height:64px;font:600 12px Inter,sans-serif;color:var(--mut);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav.tabs button svg{width:24px;height:24px;fill:currentColor}
+nav.tabs button[aria-selected="true"]{color:var(--g)}
+nav.tabs button[aria-selected="true"] svg{background:var(--y);border-radius:999px;padding:2px 10px;width:44px;box-sizing:content-box}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--g);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;z-index:9;max-width:92vw}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid #eee}th{font-size:12px;color:var(--mut);text-transform:uppercase}
+.scroll{overflow-x:auto}
+details summary{cursor:pointer;font-weight:600}
+code{background:#f0f0f0;padding:1px 5px;border-radius:5px;font-size:13px;word-break:break-all}
+[hidden]{display:none!important}
+@media print{header,nav.tabs,.noprint,.toast{display:none!important}body{background:#fff;padding:0}section{border:0;padding:0}main>section:not(#v-bilan){display:none!important}#v-bilan{display:block!important}}
+</style></head><body>
+<header><div class="in"><div><h1>Stats <b>réseaux</b></h1><p>Note tes chiffres chaque jour, reçois ton bilan chaque semaine.</p></div>
+<div class="st" id="st"><i></i><span>…</span></div></div></header>
+
+<main>
+<div class="banner noprint" id="weekBanner" hidden><div><b>Ton bilan de la semaine est prêt</b><br><span style="font-size:14px" id="weekBannerTxt"></span></div><button class="btn d sm" id="goBilan" type="button">Voir le bilan</button></div>
+
+<!-- ============ SAISIR ============ -->
+<section id="v-saisir">
+  <h2>Noter les chiffres du jour</h2>
+  <p class="hint">Recopie les chiffres depuis Meta Business Suite, LinkedIn ou TikTok. Tu peux mettre à jour le même post plusieurs jours de suite : l'appli garde les derniers chiffres.</p>
+  <div class="grid">
+    <div><label for="client">Client / compte</label><input id="client" list="clients" placeholder="Ex. Norisix" autocomplete="off"><datalist id="clients"></datalist></div>
+    <div><label for="dRel">Date du relevé</label><input id="dRel" type="date"></div>
+    <div class="w"><label>Réseau</label><div class="chips" id="nets" role="group" aria-label="Réseau"></div></div>
+    <div class="w"><div class="seg" role="group" aria-label="Type de saisie"><button type="button" id="mPost" aria-pressed="true">Un post</button><button type="button" id="mAbo" aria-pressed="false">Abonnés de la page</button></div></div>
+  </div>
+
+  <div id="fPost">
+    <div class="grid" style="margin-top:12px">
+      <div class="w"><label for="titre">Post (titre court pour le reconnaître)</label><input id="titre" list="posts" placeholder="Ex. Carrousel Mercredi News IA" autocomplete="off"><datalist id="posts"></datalist></div>
+      <div><label for="dPub">Publié le</label><input id="dPub" type="date"></div>
+      <div><label for="format">Format</label><select id="format"><option>Image</option><option>Carrousel</option><option>Vidéo / Reel</option><option>Texte</option><option>Story</option><option>Live</option></select></div>
+    </div>
+    <div class="grid3" style="margin-top:12px">
+      <div><label for="portee">Portée</label><input id="portee" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+      <div><label for="vues">Vues / impressions</label><input id="vues" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+      <div><label for="likes">Likes / réactions</label><input id="likes" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+      <div><label for="comms">Commentaires</label><input id="comms" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+      <div><label for="partages">Partages</label><input id="partages" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+      <div><label for="clics">Clics</label><input id="clics" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+      <div><label for="msgs">Messages reçus</label><input id="msgs" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+    </div>
+  </div>
+
+  <div id="fAbo" hidden>
+    <div class="grid" style="margin-top:12px"><div><label for="abos">Nombre d'abonnés aujourd'hui</label><input id="abos" type="number" inputmode="numeric" min="0" placeholder="0"></div></div>
+  </div>
+
+  <div class="row"><button class="btn d" id="save" type="button">Enregistrer</button><button class="btn" id="clearF" type="button">Vider</button></div>
+  <div class="msg" id="msg" hidden role="status"></div>
+</section>
+
+<section id="v-saisir2">
+  <h3>À mettre à jour aujourd'hui</h3>
+  <p class="hint">Les posts publiés ces 7 derniers jours. Touche un post pour noter ses nouveaux chiffres.</p>
+  <div class="list" id="todo"></div>
+</section>
+
+<!-- ============ DONNÉES ============ -->
+<section id="v-donnees" hidden>
+  <h2>Mes posts</h2>
+  <p class="hint">Derniers chiffres connus de chaque post. Engagement = (likes + commentaires + partages) ÷ portée.</p>
+  <div class="grid"><div><label for="fCli">Client</label><select id="fCli"></select></div><div><label for="fNet">Réseau</label><select id="fNet"></select></div>
+  <div class="w"><label for="fQ">Rechercher</label><input id="fQ" type="search" placeholder="Titre du post…"></div></div>
+  <div class="list" id="allPosts" style="margin-top:14px"></div>
+  <h3 style="margin-top:20px">Abonnés</h3>
+  <div class="scroll"><table><thead><tr><th>Date</th><th>Client</th><th>Réseau</th><th>Abonnés</th><th></th></tr></thead><tbody id="aboTb"></tbody></table></div>
+</section>
+
+<!-- ============ BILAN ============ -->
+<section id="v-bilan" hidden>
+  <div class="weeknav"><button class="btn sm noprint" id="wPrev" type="button" aria-label="Semaine précédente">‹</button><div style="text-align:center"><b id="wLabel"></b><br><small class="hint" id="wSub" style="margin:0"></small></div><button class="btn sm noprint" id="wNext" type="button" aria-label="Semaine suivante">›</button></div>
+  <div class="grid noprint" style="margin-top:12px"><div><label for="bCli">Client</label><select id="bCli"></select></div><div><label for="bNet">Réseau</label><select id="bNet"></select></div></div>
+  <div id="bilanBody" style="margin-top:16px"></div>
+  <div class="row noprint"><button class="btn y" id="copyB" type="button">Copier le bilan</button><button class="btn" id="printB" type="button">Imprimer / PDF</button></div>
+</section>
+
+<!-- ============ RÉGLAGES ============ -->
+<section id="v-reglages" hidden>
+  <h2>Réglages</h2>
+  <h3 style="margin-top:12px">Envoi vers Google Sheets</h3>
+  <p class="hint">Chaque saisie part dans ta feuille Google Sheets, via le même Google Form que le Collecteur. Si le Collecteur est déjà réglé sur ce téléphone, il n'y a rien à faire.</p>
+  <label for="formUrl">Lien prérempli du Google Form</label>
+  <input id="formUrl" type="url" placeholder="https://docs.google.com/forms/d/e/…/viewform?usp=pp_url&entry.…=test">
+  <div class="row"><button class="btn d" id="saveForm" type="button">Enregistrer</button></div>
+  <div class="msg" id="setMsg" hidden></div>
+
+  <h3 style="margin-top:22px">Nouveau téléphone : récupérer mes données</h3>
+  <p class="hint">Pour retrouver tes chiffres sur un autre appareil, l'appli lit ta feuille. Il faut la « publier » une fois en CSV : dans Google Sheets, <b>Fichier → Partager → Publier sur le Web</b>, choisis l'onglet <b>Réponses au formulaire 1</b> et le format <b>CSV</b>, puis <b>Publier</b> et copie le lien.</p>
+  <label for="csvUrl">Lien CSV publié</label>
+  <input id="csvUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/…/pub?gid=…&single=true&output=csv">
+  <div class="row"><button class="btn d" id="importCsv" type="button">Récupérer depuis Google Sheets</button></div>
+  <div class="msg" id="impMsg" hidden></div>
+
+  <h3 style="margin-top:22px">Sauvegarde</h3>
+  <div class="row" style="margin-top:6px"><button class="btn" id="exportCsv" type="button">Télécharger mes données (CSV)</button></div>
+  <p class="hint" style="margin-top:12px">Les données sont gardées sur ce téléphone et copiées dans Google Sheets. Supprimer un post ici ne l'enlève pas de la feuille.</p>
+</section>
+</main>
+
+<nav class="tabs noprint" aria-label="Navigation"><div class="in" role="tablist">
+  <button role="tab" id="t-saisir" aria-selected="true" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>Saisir</button>
+  <button role="tab" id="t-donnees" aria-selected="false" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>Posts</button>
+  <button role="tab" id="t-bilan" aria-selected="false" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10h3v10zm5.5 0V4h3v16zM16 20v-7h3v7z"/></svg>Bilan</button>
+  <button role="tab" id="t-reglages" aria-selected="false" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1L11 21h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z"/></svg>Réglages</button>
+</div></nav>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+/* ---------- outils ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const NETS=[["Facebook","var(--fb)"],["Instagram","var(--ig)"],["LinkedIn","var(--li)"],["TikTok","var(--tt)"]];
+const NUMS=["portee","vues","likes","comms","partages","clics","msgs"];
+const n=v=>{const x=parseInt(String(v||"").replace(/\s/g,""),10);return isNaN(x)?0:Math.max(0,x)};
+const fmt=x=>Math.round(x).toLocaleString("fr-FR");
+const pct=x=>(Math.round(x*10)/10).toLocaleString("fr-FR")+" %";
+const pad=x=>String(x).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const m=String(s||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const frDate=s=>{const d=parse(s);return d?d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"}):""};
+const today=()=>iso(new Date());
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const keyOf=r=>[r.client,r.reseau,r.titre,r.dPub].map(x=>String(x||"").trim().toLowerCase()).join("|");
+function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+function show(id,cls,t){const m=$(id);m.hidden=false;m.className="msg "+cls;m.textContent=t}
+
+/* ---------- données ---------- */
+let posts=LS.get("stats-posts",[]);   // relevés de posts (un par jour et par post)
+let abos=LS.get("stats-abos",[]);     // relevés d'abonnés
+const saveAll=()=>{LS.set("stats-posts",posts);LS.set("stats-abos",abos)};
+function latest(list){const m=new Map();for(const r of list){const k=keyOf(r),o=m.get(k);if(!o||r.dRel>o.dRel||(r.dRel===o.dRel&&(r.ts||0)>(o.ts||0)))m.set(k,r)}return [...m.values()]}
+const inter=r=>n(r.likes)+n(r.comms)+n(r.partages);
+const base=r=>n(r.portee)||n(r.vues);
+const er=r=>base(r)?inter(r)/base(r)*100:0;
+const clients=()=>[...new Set([...posts,...abos].map(r=>r.client).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr"));
+
+/* ---------- Google Form (même réglage que le Collecteur) ---------- */
+function parseForm(u){const m=String(u).match(/docs\.google\.com\/forms\/d\/e\/([A-Za-z0-9_-]+)\/[^?]*\?[^#]*?(entry\.\d+)=/);return m?{id:m[1],entry:m[2]}:null}
+let form=LS.get("collecteur-form",null);
+function applyForm(){const st=$("st");if(form){st.className="st ok";st.querySelector("span").textContent="Relié à Google Sheets";$("formUrl").value="https://docs.google.com/forms/d/e/"+form.id+"/viewform?usp=pp_url&"+form.entry+"=test"}else{st.className="st warn";st.querySelector("span").textContent="Google Sheets à régler"}}
+$("saveForm").onclick=()=>{const f=parseForm($("formUrl").value.trim());if(!f){show("setMsg","warn","Lien non reconnu. Colle le lien prérempli de ton Google Form (il contient « entry. »).");return}form=f;LS.set("collecteur-form",f);applyForm();show("setMsg","ok","Enregistré. Le Collecteur utilise aussi ce réglage.")};
+const clean=v=>String(v==null?"":v).replace(/[\t\r\n]+/g," ").trim();
+function lineP(r){return ["STAT1","P",r.dRel,r.client,r.reseau,r.titre,r.dPub,r.format,...NUMS.map(k=>n(r[k])),r.id].map(clean).join("\t")}
+function lineA(r){return ["STAT1","A",r.dRel,r.client,r.reseau,n(r.abos),r.id].map(clean).join("\t")}
+let queue=LS.get("stats-queue",[]);
+async function sendLine(line){if(!form)throw new Error("noform");const body=new URLSearchParams();body.append(form.entry,line);
+  await fetch("https://docs.google.com/forms/d/e/"+form.id+"/formResponse",{method:"POST",mode:"no-cors",body})}
+async function flush(){if(!form||!queue.length||!navigator.onLine)return;const rest=[];for(const l of queue){try{await sendLine(l)}catch(e){rest.push(l)}}queue=rest;LS.set("stats-queue",queue)}
+async function push(line){queue.push(line);LS.set("stats-queue",queue);await flush();return !queue.includes(line)}
+addEventListener("online",flush);
+
+/* ---------- onglets ---------- */
+const VIEWS={saisir:["v-saisir","v-saisir2"],donnees:["v-donnees"],bilan:["v-bilan"],reglages:["v-reglages"]};
+function go(v){Object.entries(VIEWS).forEach(([k,ids])=>{ids.forEach(i=>$(i).hidden=k!==v);$("t-"+k).setAttribute("aria-selected",k===v)});
+  if(v==="donnees")renderData();if(v==="bilan")renderBilan();if(v==="saisir")renderTodo();scrollTo(0,0)}
+Object.keys(VIEWS).forEach(k=>$("t-"+k).onclick=()=>go(k));
+
+/* ---------- saisie ---------- */
+let net=LS.get("stats-lastnet","Facebook"),mode="post";
+$("nets").innerHTML=NETS.map(([k,c])=>`<button type="button" class="chip" data-net="${k}" aria-pressed="false"><span class="dot" style="background:${c}"></span>${k}</button>`).join("");
+function setNet(k){net=k;LS.set("stats-lastnet",k);document.querySelectorAll("#nets .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.net===k));fillPostList()}
+$("nets").onclick=e=>{const b=e.target.closest(".chip");if(b)setNet(b.dataset.net)};
+function setMode(m){mode=m;$("mPost").setAttribute("aria-pressed",m==="post");$("mAbo").setAttribute("aria-pressed",m==="abo");$("fPost").hidden=m!=="post";$("fAbo").hidden=m!=="abo"}
+$("mPost").onclick=()=>setMode("post");$("mAbo").onclick=()=>setMode("abo");
+function fillClients(){$("clients").innerHTML=clients().map(c=>`<option value="${esc(c)}">`).join("")}
+function fillPostList(){const c=$("client").value.trim().toLowerCase();
+  $("posts").innerHTML=latest(posts).filter(r=>r.reseau===net&&(!c||r.client.toLowerCase()===c)).sort((a,b)=>b.dPub.localeCompare(a.dPub)).slice(0,40).map(r=>`<option value="${esc(r.titre)}">`).join("")}
+$("client").addEventListener("change",()=>{LS.set("stats-lastclient",$("client").value.trim());fillPostList()});
+$("titre").addEventListener("change",()=>{const c=$("client").value.trim().toLowerCase(),t=$("titre").value.trim().toLowerCase();
+  const r=latest(posts).filter(r=>r.reseau===net&&r.client.toLowerCase()===c&&r.titre.toLowerCase()===t).sort((a,b)=>b.dRel.localeCompare(a.dRel))[0];
+  if(r){$("dPub").value=r.dPub;$("format").value=r.format;show("msg","ok","Post déjà suivi : note ses nouveaux chiffres (derniers connus : "+fmt(base(r))+" de portée, "+fmt(inter(r))+" interactions).")}});
+function clearForm(keepCtx){["titre",...NUMS,"abos"].forEach(k=>$(k).value="");$("dPub").value=today();$("msg").hidden=true;if(!keepCtx)$("format").value="Image"}
+$("clearF").onclick=()=>clearForm(false);
+$("save").onclick=async()=>{const client=$("client").value.trim();
+  if(!client){show("msg","warn","Indique le client ou le compte.");$("client").focus();return}
+  const dRel=$("dRel").value||today();let r,line;
+  if(mode==="post"){const titre=$("titre").value.trim();if(!titre){show("msg","warn","Donne un titre court au post.");$("titre").focus();return}
+    if(NUMS.every(k=>!$(k).value)){show("msg","warn","Remplis au moins un chiffre.");return}
+    r={id:uid(),ts:Date.now(),dRel,client,reseau:net,titre,dPub:$("dPub").value||dRel,format:$("format").value};NUMS.forEach(k=>r[k]=n($(k).value));
+    posts.push(r);line=lineP(r)}
+  else{if(!$("abos").value){show("msg","warn","Indique le nombre d'abonnés.");return}
+    r={id:uid(),ts:Date.now(),dRel,client,reseau:net,abos:n($("abos").value)};abos.push(r);line=lineA(r)}
+  saveAll();LS.set("stats-lastclient",client);fillClients();fillPostList();
+  $("save").disabled=true;let sent=false;try{sent=await push(line)}catch(e){}$("save").disabled=false;
+  show("msg",sent?"ok":"warn",sent?"Enregistré et envoyé dans Google Sheets ✔":(form?"Enregistré sur le téléphone. L'envoi vers Sheets se fera dès que tu auras internet.":"Enregistré sur le téléphone. Règle Google Sheets dans Réglages pour l'envoyer."));
+  if(mode==="post"){NUMS.forEach(k=>$(k).value="");$("titre").value="";}else $("abos").value="";
+  renderTodo();checkWeek()};
+
+/* ---------- à mettre à jour ---------- */
+function renderTodo(){const lim=iso(new Date(Date.now()-7*864e5)),t=today();
+  const L=latest(posts).filter(r=>r.dPub>=lim).sort((a,b)=>b.dPub.localeCompare(a.dPub));
+  $("todo").innerHTML=L.length?L.map(r=>`<button type="button" class="item" data-k="${esc(keyOf(r))}" style="text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%"><span class="dot" style="background:${netColor(r.reseau)}"></span><span class="t"><b>${esc(r.titre)}</b><small>${esc(r.client)} · ${esc(r.reseau)} · publié le ${frDate(r.dPub)} · ${r.dRel===t?"✔ à jour aujourd'hui":"dernier relevé "+frDate(r.dRel)}</small></span><span class="er">${pct(er(r))}</span></button>`).join(""):`<p class="empty">Aucun post publié ces 7 derniers jours. Ajoute ton premier post ci-dessus.</p>`}
+$("todo").onclick=e=>{const b=e.target.closest(".item");if(!b)return;const r=latest(posts).find(x=>keyOf(x)===b.dataset.k);if(!r)return;
+  setMode("post");$("client").value=r.client;setNet(r.reseau);$("titre").value=r.titre;$("dPub").value=r.dPub;$("format").value=r.format;$("dRel").value=today();
+  NUMS.forEach(k=>$(k).value="");show("msg","ok","Note les chiffres d'aujourd'hui pour « "+r.titre+" ». Derniers connus : "+fmt(base(r))+" de portée, "+fmt(inter(r))+" interactions.");$("v-saisir").scrollIntoView({behavior:"smooth"});$("portee").focus()};
+const netColor=k=>(NETS.find(x=>x[0]===k)||[,"#888"])[1];
+
+/* ---------- données ---------- */
+function opts(sel,all,vals,keep){const v=$(sel).value||keep||"";$(sel).innerHTML=`<option value="">${all}</option>`+vals.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("")}
+function renderData(){opts("fCli","Tous les clients",clients());opts("fNet","Tous les réseaux",NETS.map(x=>x[0]));
+  const c=$("fCli").value,nt=$("fNet").value,q=$("fQ").value.trim().toLowerCase();
+  const L=latest(posts).filter(r=>(!c||r.client===c)&&(!nt||r.reseau===nt)&&(!q||r.titre.toLowerCase().includes(q))).sort((a,b)=>b.dPub.localeCompare(a.dPub));
+  $("allPosts").innerHTML=L.length?L.map(r=>`<div class="item"><span class="dot" style="background:${netColor(r.reseau)}"></span><span class="t"><b>${esc(r.titre)}</b><small>${esc(r.client)} · ${esc(r.reseau)} · ${esc(r.format)} · ${frDate(r.dPub)}<br>${fmt(n(r.portee))} portée · ${fmt(n(r.vues))} vues · ${fmt(inter(r))} interactions · ${fmt(n(r.clics))} clics · ${fmt(n(r.msgs))} messages</small></span><span class="er">${pct(er(r))}</span><button class="btn sm" type="button" data-del="${esc(keyOf(r))}" aria-label="Supprimer ce post">✕</button></div>`).join(""):`<p class="empty">Aucun post pour l'instant.</p>`;
+  const A=abos.filter(r=>(!c||r.client===c)&&(!nt||r.reseau===nt)).sort((a,b)=>b.dRel.localeCompare(a.dRel)).slice(0,60);
+  $("aboTb").innerHTML=A.length?A.map(r=>`<tr><td>${frDate(r.dRel)}</td><td>${esc(r.client)}</td><td>${esc(r.reseau)}</td><td><b>${fmt(r.abos)}</b></td><td><button class="btn sm" type="button" data-dela="${esc(r.id)}" aria-label="Supprimer">✕</button></td></tr>`).join(""):`<tr><td colspan="5" class="empty">Aucun relevé d'abonnés.</td></tr>`}
+["fCli","fNet"].forEach(i=>$(i).addEventListener("change",renderData));$("fQ").addEventListener("input",renderData);
+$("allPosts").onclick=e=>{const b=e.target.closest("[data-del]");if(!b)return;if(!confirmDel())return;posts=posts.filter(r=>keyOf(r)!==b.dataset.del);saveAll();renderData();toast("Post supprimé de l'appli (il reste dans Google Sheets).")};
+$("aboTb").onclick=e=>{const b=e.target.closest("[data-dela]");if(!b)return;if(!confirmDel())return;abos=abos.filter(r=>r.id!==b.dataset.dela);saveAll();renderData();toast("Relevé supprimé de l'appli.")};
+let delArm=0;function confirmDel(){if(Date.now()-delArm<4000){delArm=0;return true}delArm=Date.now();toast("Touche ✕ une deuxième fois pour confirmer.");return false}
+
+/* ---------- bilan ---------- */
+const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x};
+let wStart=defaultWeek();
+function defaultWeek(){const now=new Date(),m=monday(now);const wd=(now.getDay()+6)%7;// lun–mar : bilan de la semaine passée
+  if(wd<=1){m.setDate(m.getDate()-7)}return m}
+function weekRange(s){const e=new Date(s);e.setDate(e.getDate()+6);return [iso(s),iso(e)]}
+function slice(s,c,nt){const [a,b]=weekRange(s);
+  const P=latest(posts).filter(r=>r.dPub>=a&&r.dPub<=b&&(!c||r.client===c)&&(!nt||r.reseau===nt));
+  return {a,b,P}}
+function sum(P,f){return P.reduce((t,r)=>t+f(r),0)}
+function stats(P){const reach=sum(P,r=>n(r.portee)),views=sum(P,r=>n(r.vues)),it=sum(P,inter),b=sum(P,base);
+  return {nb:P.length,reach,views,it,clics:sum(P,r=>n(r.clics)),msgs:sum(P,r=>n(r.msgs)),er:b?it/b*100:0}}
+function aboDelta(a,b,c,nt){// gain d'abonnés sur la semaine, par réseau
+  const out=[];const keys=[...new Set(abos.filter(r=>(!c||r.client===c)&&(!nt||r.reseau===nt)).map(r=>r.client+"|"+r.reseau))];
+  for(const k of keys){const L=abos.filter(r=>r.client+"|"+r.reseau===k).sort((x,y)=>x.dRel.localeCompare(y.dRel));
+    const before=[...L].reverse().find(r=>r.dRel<a);const inW=L.filter(r=>r.dRel>=a&&r.dRel<=b);if(!inW.length)continue;
+    const last=inW[inW.length-1],first=before||inW[0];out.push({client:k.split("|")[0],reseau:k.split("|")[1],from:first.abos,to:last.abos,gain:last.abos-first.abos,partial:!before})}
+  return out}
+function delta(cur,prev,isPct){if(!prev&&!cur)return `<small class="flat">—</small>`;if(!prev)return `<small class="up">nouveau</small>`;
+  const d=isPct?cur-prev:(cur-prev)/prev*100;const cls=Math.abs(d)<0.05?"flat":d>0?"up":"down";
+  const t=isPct?(d>0?"+":"")+(Math.round(d*10)/10).toLocaleString("fr-FR")+" pt":(d>0?"+":"")+Math.round(d)+" %";return `<small class="${cls}">${d>0?"▲":d<0?"▼":"="} ${t} vs sem. préc.</small>`}
+function group(P,f){const m={};for(const r of P){const k=f(r);(m[k]=m[k]||[]).push(r)}return Object.entries(m).map(([k,L])=>({k,...stats(L)}))}
+const JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+let lastText="";
+function renderBilan(){opts("bCli","Tous les clients",clients(),LS.get("stats-lastclient",""));opts("bNet","Tous les réseaux",NETS.map(x=>x[0]));
+  const c=$("bCli").value,nt=$("bNet").value;const {a,b,P}=slice(wStart,c,nt);const pw=new Date(wStart);pw.setDate(pw.getDate()-7);const prev=slice(pw,c,nt);
+  const S=stats(P),Sp=stats(prev.P);const ab=aboDelta(a,b,c,nt);const gain=ab.reduce((t,x)=>t+x.gain,0);
+  $("wLabel").textContent="Semaine du "+parse(a).toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" au "+parse(b).toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+  $("wSub").textContent=(c||"Tous les clients")+" · "+(nt||"tous les réseaux");
+  $("wNext").disabled=iso(wStart)>=iso(monday(new Date()));
+  if(!P.length&&!ab.length){$("bilanBody").innerHTML=`<p class="empty">Aucun post publié cette semaine${c?" pour "+esc(c):""}. Change de semaine avec ‹ ›, ou note des posts dans « Saisir ».</p>`;lastText="";return}
+  const minReach=Math.max(1,0.2*(S.reach/(S.nb||1)));
+  const ranked=[...P].sort((x,y)=>er(y)-er(x));const eligible=ranked.filter(r=>base(r)>=minReach);
+  const top=(eligible.length?eligible:ranked).slice(0,3);
+  const flop=P.length>=4?[...(eligible.length?eligible:ranked)].reverse().slice(0,2).filter(r=>!top.includes(r)):[];
+  const bestReach=[...P].sort((x,y)=>base(y)-base(x))[0];
+  const byNet=group(P,r=>r.reseau).sort((x,y)=>y.er-x.er),byFmt=group(P,r=>r.format).sort((x,y)=>y.er-x.er),byDay=group(P,r=>JOURS[parse(r.dPub).getDay()]).sort((x,y)=>y.er-x.er);
+  const ins=[];
+  if(top[0])ins.push(`Le post qui a le mieux marché : « ${top[0].titre} » (${top[0].reseau}, ${top[0].format.toLowerCase()}) avec ${pct(er(top[0]))} d'engagement.`);
+  if(bestReach&&bestReach!==top[0])ins.push(`La plus grande portée : « ${bestReach.titre} » avec ${fmt(base(bestReach))} personnes touchées.`);
+  if(byFmt.length>1)ins.push(`Le format le plus engageant : ${byFmt[0].k.toLowerCase()} (${pct(byFmt[0].er)}), devant ${byFmt[byFmt.length-1].k.toLowerCase()} (${pct(byFmt[byFmt.length-1].er)}).`);
+  if(byNet.length>1)ins.push(`Le réseau le plus engageant : ${byNet[0].k} (${pct(byNet[0].er)}).`);
+  if(byDay.length>1)ins.push(`Les posts publiés le ${byDay[0].k} ont le mieux marché (${pct(byDay[0].er)}).`);
+  if(Sp.nb){const d=S.er-Sp.er;ins.push(d>=0?`L'engagement progresse de ${(Math.round(d*10)/10).toLocaleString("fr-FR")} point(s) par rapport à la semaine précédente.`:`L'engagement baisse de ${(Math.round(-d*10)/10).toLocaleString("fr-FR")} point(s) par rapport à la semaine précédente : à surveiller.`)}
+  if(S.msgs)ins.push(`${fmt(S.msgs)} message(s) reçu(s) grâce aux posts : des contacts à relancer.`);
+  if(ab.length)ins.push(`Abonnés : ${gain>=0?"+":""}${fmt(gain)} sur la semaine${ab.some(x=>x.partial)?" (calcul partiel : pas de relevé avant le début de la semaine)":""}.`);
+  const maxEr=Math.max(...byNet.map(x=>x.er),0.1),maxF=Math.max(...byFmt.map(x=>x.er),0.1);
+  const postRow=(r,i)=>`<div class="post"><span class="rk">${i}</span><div class="t"><b>${esc(r.titre)}</b><small><span class="dot" style="background:${netColor(r.reseau)}"></span> ${esc(r.reseau)} · ${esc(r.format)} · ${frDate(r.dPub)}${c?"":" · "+esc(r.client)}<br>${fmt(base(r))} portée · ${fmt(inter(r))} interactions${n(r.clics)?" · "+fmt(n(r.clics))+" clics":""}${n(r.msgs)?" · "+fmt(n(r.msgs))+" messages":""}</small></div><span class="er">${pct(er(r))}</span></div>`;
+  $("bilanBody").innerHTML=`
+  <div class="kpis">
+    <div class="kpi"><span>Posts publiés</span><b>${S.nb}</b>${delta(S.nb,Sp.nb)}</div>
+    <div class="kpi"><span>Portée</span><b>${fmt(S.reach)}</b>${delta(S.reach,Sp.reach)}</div>
+    <div class="kpi"><span>Interactions</span><b>${fmt(S.it)}</b>${delta(S.it,Sp.it)}</div>
+    <div class="kpi"><span>Engagement moyen</span><b>${pct(S.er)}</b>${delta(S.er,Sp.er,true)}</div>
+    <div class="kpi"><span>Vues</span><b>${fmt(S.views)}</b>${delta(S.views,Sp.views)}</div>
+    <div class="kpi"><span>Clics</span><b>${fmt(S.clics)}</b>${delta(S.clics,Sp.clics)}</div>
+    <div class="kpi"><span>Messages</span><b>${fmt(S.msgs)}</b>${delta(S.msgs,Sp.msgs)}</div>
+    <div class="kpi"><span>Abonnés gagnés</span><b>${ab.length?(gain>=0?"+":"")+fmt(gain):"—"}</b><small class="flat">${ab.length?ab.map(x=>esc(x.reseau)+" "+fmt(x.to)).join(" · "):"pas de relevé"}</small></div>
+  </div>
+  <h3 style="margin-top:20px">Ce qu'il faut retenir</h3><ul class="insights">${ins.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+  ${top.length?`<h3 style="margin-top:20px">🏆 Les posts qui ont le mieux marché</h3><div class="top">${top.map((r,i)=>postRow(r,i+1)).join("")}</div>`:""}
+  ${flop.length?`<h3 style="margin-top:20px">À améliorer</h3><div class="top">${flop.map(r=>postRow(r,"·")).join("")}</div>`:""}
+  ${byNet.length>1?`<h3 style="margin-top:20px">Engagement par réseau</h3><div class="bars">${byNet.map(x=>`<div class="bar"><span>${esc(x.k)}</span><span class="tr"><i style="width:${x.er/maxEr*100}%;background:${netColor(x.k)}"></i></span><b>${pct(x.er)}</b></div>`).join("")}</div>`:""}
+  ${byFmt.length>1?`<h3 style="margin-top:20px">Engagement par format</h3><div class="bars">${byFmt.map(x=>`<div class="bar"><span>${esc(x.k)}</span><span class="tr"><i style="width:${x.er/maxF*100}%"></i></span><b>${pct(x.er)}</b></div>`).join("")}</div>`:""}
+  <h3 style="margin-top:20px">Tous les posts de la semaine</h3>
+  <div class="scroll"><table><thead><tr><th>Post</th><th>Réseau</th><th>Portée</th><th>Interactions</th><th>Engagement</th></tr></thead><tbody>${ranked.map(r=>`<tr><td>${esc(r.titre)}<br><small class="hint">${frDate(r.dPub)} · ${esc(r.format)}</small></td><td>${esc(r.reseau)}</td><td>${fmt(base(r))}</td><td>${fmt(inter(r))}</td><td><b>${pct(er(r))}</b></td></tr>`).join("")}</tbody></table></div>`;
+  // texte à copier
+  const L=[];L.push("BILAN DE LA SEMAINE — "+(c||"Tous les clients")+(nt?" ("+nt+")":""));L.push($("wLabel").textContent);L.push("");
+  L.push("Chiffres clés");L.push("• Posts publiés : "+S.nb);L.push("• Portée : "+fmt(S.reach));L.push("• Vues : "+fmt(S.views));L.push("• Interactions : "+fmt(S.it)+" (likes, commentaires, partages)");L.push("• Engagement moyen : "+pct(S.er));
+  L.push("• Clics : "+fmt(S.clics));L.push("• Messages reçus : "+fmt(S.msgs));if(ab.length)L.push("• Abonnés : "+(gain>=0?"+":"")+fmt(gain)+" ("+ab.map(x=>x.reseau+" : "+fmt(x.to)).join(", ")+")");
+  L.push("");L.push("Ce qu'il faut retenir");ins.forEach(t=>L.push("• "+t));
+  if(top.length){L.push("");L.push("Les posts qui ont le mieux marché");top.forEach((r,i)=>L.push((i+1)+". "+r.titre+" — "+r.reseau+", "+r.format.toLowerCase()+" : "+fmt(base(r))+" de portée, "+fmt(inter(r))+" interactions, "+pct(er(r))+" d'engagement"))}
+  if(flop.length){L.push("");L.push("À améliorer");flop.forEach(r=>L.push("• "+r.titre+" — "+pct(er(r))+" d'engagement"))}
+  lastText=L.join("\n")}
+["bCli","bNet"].forEach(i=>$(i).addEventListener("change",renderBilan));
+$("wPrev").onclick=()=>{wStart.setDate(wStart.getDate()-7);renderBilan()};
+$("wNext").onclick=()=>{wStart.setDate(wStart.getDate()+7);renderBilan()};
+$("copyB").onclick=async()=>{if(!lastText){toast("Rien à copier pour cette semaine.");return}try{await navigator.clipboard.writeText(lastText);toast("Bilan copié : colle-le dans ton compte-rendu.")}catch(e){toast("Copie refusée par le navigateur.")}};
+$("printB").onclick=()=>print();
+
+/* ---------- bandeau fin de semaine ---------- */
+function checkWeek(){const now=new Date(),wd=(now.getDay()+6)%7;const show=wd>=4||wd<=1;// ven → mar
+  const m=defaultWeek(),[a,b]=weekRange(m);const nb=latest(posts).filter(r=>r.dPub>=a&&r.dPub<=b).length;
+  const seen=LS.get("stats-seenweek","");
+  $("weekBanner").hidden=!(show&&nb&&seen!==a);$("weekBannerTxt").textContent=nb+" post(s) publié(s) du "+frDate(a)+" au "+frDate(b)}
+$("goBilan").onclick=()=>{wStart=defaultWeek();LS.set("stats-seenweek",iso(wStart));$("weekBanner").hidden=true;go("bilan")};
+
+/* ---------- import / export ---------- */
+function csvParse(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
+  else if(ch==='"')q=true;else if(ch===","){row.push(f);f=""}else if(ch==="\n"){row.push(f);rows.push(row);row=[];f=""}else if(ch!=="\r")f+=ch}
+  if(f||row.length){row.push(f);rows.push(row)}return rows}
+$("importCsv").onclick=async()=>{const u=$("csvUrl").value.trim();if(!/^https:\/\/docs\.google\.com\/spreadsheets\/.+output=csv/.test(u)){show("impMsg","warn","Colle le lien CSV publié (il finit par output=csv).");return}
+  LS.set("stats-csv",u);show("impMsg","ok","Lecture de la feuille…");
+  try{const t=await (await fetch(u,{cache:"no-store"})).text();const rows=csvParse(t);let np=0,na=0;
+    const have=new Set([...posts,...abos].map(r=>r.id));
+    for(const r of rows){for(const cell of r){if(!cell.startsWith("STAT1\t"))continue;const p=cell.split("\t");
+      if(p[1]==="P"&&p.length>=16){const o={dRel:p[2],client:p[3],reseau:p[4],titre:p[5],dPub:p[6],format:p[7],id:p[15],ts:0};NUMS.forEach((k,i)=>o[k]=n(p[8+i]));if(!have.has(o.id)){posts.push(o);have.add(o.id);np++}}
+      else if(p[1]==="A"&&p.length>=7){const o={dRel:p[2],client:p[3],reseau:p[4],abos:n(p[5]),id:p[6],ts:0};if(!have.has(o.id)){abos.push(o);have.add(o.id);na++}}}}
+    saveAll();fillClients();renderTodo();show("impMsg","ok",`Récupéré : ${np} relevé(s) de posts et ${na} relevé(s) d'abonnés.`)}
+  catch(e){show("impMsg","warn","Lecture impossible. Vérifie que la feuille est bien publiée en CSV et que tu as internet.")}};
+$("exportCsv").onclick=()=>{const h=["type","date_releve","client","reseau","post","date_publication","format","portee","vues","likes","commentaires","partages","clics","messages","abonnes","engagement_%"];
+  const q=v=>{v=String(v==null?"":v);return /[",;\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const L=[h.join(";"),...posts.map(r=>["post",r.dRel,r.client,r.reseau,r.titre,r.dPub,r.format,...NUMS.map(k=>n(r[k])),"",String(Math.round(er(r)*10)/10).replace(".",",")].map(q).join(";")),...abos.map(r=>["abonnes",r.dRel,r.client,r.reseau,"","","","","","","","","","",r.abos,""].map(q).join(";"))];
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+L.join("\n")],{type:"text/csv;charset=utf-8"}));a.download="stats-reseaux-"+today()+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+
+/* ---------- démarrage ---------- */
+$("csvUrl").value=LS.get("stats-csv","");
+$("dRel").value=today();$("dPub").value=today();$("client").value=LS.get("stats-lastclient","");
+setNet(NETS.some(x=>x[0]===net)?net:"Facebook");fillClients();applyForm();renderTodo();checkWeek();flush();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body></html>
